@@ -2,6 +2,7 @@ import { useState } from 'react';
 import FilterBar from '../components/FilterBar';
 import RouteList from '../components/RouteList';
 import StartNavigationButton from '../components/StartNavigationButton';
+import MapView from '../components/MapView';
 
 // Dummy filters om de routes te filteren
 const filters = ['All', 'innovatief wonen', 'stadsontwikkeling', 'groene initiatieven'];
@@ -37,7 +38,7 @@ export default function HomePage() {
 
       {/* Middencontainer voor de inhoud (maximale breedte voor mobiel) */}
       <div className="w-full max-w-md flex-grow">
-        
+
         {/* Header met titel van de app */}
         <header className="bg-white shadow-sm p-4 mb-4">
           <h1 className="text-2xl font-bold text-gray-800 text-center">Fiets in Gent</h1>
@@ -45,12 +46,9 @@ export default function HomePage() {
 
         {/* Afbeelding van de kaart */}
         <div className="mx-4 mb-4">
-          <img
-            src="https://pbs.twimg.com/media/GE4Jw_PWgAA0TSa?format=jpg&name=900x900"
-            alt="Map"
-            className="w-full h-56 object-cover rounded-xl shadow-inner"
-          />
+          <MapView />
         </div>
+
 
         {/* Component die de filters toont */}
         <FilterBar
