@@ -13,7 +13,8 @@ function Footer() {
 
       {/* Link naar de Homepagina */}
       <Link to="/" className="text-sm font-semibold text-gray-700 hover:text-blue-600">Home</Link>
-      
+      {/* Link naar de Routespagina */}
+      <Link to="/routes" className="text-sm font-semibold text-gray-700 hover:text-blue-600">Routes</Link>
       {/* Link naar de Userpagina */}
       <Link to="/user" className="text-sm font-semibold text-gray-700 hover:text-blue-600">User</Link>
     </nav>

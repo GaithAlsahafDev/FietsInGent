@@ -1,12 +1,13 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, RouterProvider, } from 'react-router-dom';
 import RootLayout from './layouts/RootLayout.tsx';
 import HomePage from './pages/HomePage.tsx';
-import History from './pages/History.tsx';
+import HistoryPage from './pages/History.tsx';
 import User from './pages/User.tsx';
 import NavigationPage from './pages/NavigationPage.tsx';
+import RoutesPage from './pages/RoutesPage.tsx';
 
 const browserRouter = createBrowserRouter([
   {
@@ -18,7 +19,7 @@ const browserRouter = createBrowserRouter([
       },
       {
         path: "/history",
-        element: <History />,
+        element: <HistoryPage />,
       },
       {
         path: "/user",
@@ -27,6 +28,10 @@ const browserRouter = createBrowserRouter([
       {
         path: "/navigation",
         element: <NavigationPage />,
+      },
+      {
+        path: "/routes",
+        element: <RoutesPage />,
       }
 
     ],
