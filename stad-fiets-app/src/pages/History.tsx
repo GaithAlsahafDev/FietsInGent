@@ -60,13 +60,6 @@ const History: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col justify-start bg-slate-50">
-      {/* Bovenste gedeelte: Paginatitel */}
-      <div className="p-4">
-        <h2 className="text-center text-lg font-bold text-[#0e141b]">
-          Geschiedenis
-        </h2>
-      </div>
-
       {/* Sectie waar de routes worden weergegeven */}
       <div className="flex flex-col gap-4 px-4">
         {routes.map((route) => (

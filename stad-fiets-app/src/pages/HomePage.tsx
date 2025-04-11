@@ -1,17 +1,37 @@
-import { useState } from 'react';
-import FilterBar from '../components/FilterBar';
-import RouteList from '../components/RouteList';
-import StartNavigationButton from '../components/StartNavigationButton';
-import MapView from '../components/MapView';
+import { useState } from "react";
+import FilterBar from "../components/FilterBar";
+import RouteList from "../components/RouteList";
+import StartNavigationButton from "../components/StartNavigationButton";
+import MapView from "../components/MapView";
 
 // Lijst van beschikbare filters (mockdata)
-const filters = ['All', 'innovatief wonen', 'stadsontwikkeling', 'groene initiatieven'];
+const filters = [
+  "All",
+  "innovatief wonen",
+  "stadsontwikkeling",
+  "groene initiatieven",
+];
 
 // Lijst van routes met bijhorende categorieën (tags)
 const dummyRoutes = [
-  { id: 1, title: 'Groenpalen cycling route', distance: '9.1 miles', tags: ['groene initiatieven'] },
-  { id: 2, title: 'Golden Gate Bridge route', distance: '10.2 miles', tags: ['innovatief wonen'] },
-  { id: 3, title: 'Groene Gordel Gent', distance: '6.5 miles', tags: ['stadsontwikkeling'] },
+  {
+    id: 1,
+    title: "Groenpalen cycling route",
+    distance: "9.1 miles",
+    tags: ["groene initiatieven"],
+  },
+  {
+    id: 2,
+    title: "Golden Gate Bridge route",
+    distance: "10.2 miles",
+    tags: ["innovatief wonen"],
+  },
+  {
+    id: 3,
+    title: "Groene Gordel Gent",
+    distance: "6.5 miles",
+    tags: ["stadsontwikkeling"],
+  },
 ];
 
 export default function HomePage() {
@@ -23,16 +43,16 @@ export default function HomePage() {
   // - Als "All" gekozen wordt, worden andere filters gereset
   // - Als een andere filter gekozen wordt, wordt "All" automatisch uitgeschakeld
   const handleFilterClick = (filter: string) => {
-    if (filter === 'All') {
-      setSelectedFilters(['All']);
+    if (filter === "All") {
+      setSelectedFilters(["All"]);
       setSelectedRouteId(null);
     } else {
       let newFilters = [...selectedFilters];
-      if (newFilters.includes('All')) {
+      if (newFilters.includes("All")) {
         newFilters = [];
       }
       if (newFilters.includes(filter)) {
-        newFilters = newFilters.filter(f => f !== filter);
+        newFilters = newFilters.filter((f) => f !== filter);
       } else {
         newFilters.push(filter);
       }
@@ -51,10 +71,10 @@ export default function HomePage() {
 
   // Filter de routes afhankelijk van de gekozen filters
   const filteredRoutes =
-    selectedFilters.includes('All') || selectedFilters.length === 0
+    selectedFilters.includes("All") || selectedFilters.length === 0
       ? dummyRoutes
-      : dummyRoutes.filter(route =>
-          route.tags.some(tag => selectedFilters.includes(tag))
+      : dummyRoutes.filter((route) =>
+          route.tags.some((tag) => selectedFilters.includes(tag))
         );
 
   return (
@@ -65,15 +85,8 @@ export default function HomePage() {
       3) items-center + justify-start om de inhoud netjes te centreren en bovenaan te beginnen
     */
     <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start">
-      
       {/* Container voor mobiel formaat: max-w-md */}
       <div className="w-full max-w-md flex-grow">
-        
-        {/* Titelbalk */}
-        <header className="bg-white shadow-sm p-4 mb-4">
-          <h1 className="text-2xl font-bold text-gray-800 text-center">Fiets in Gent</h1>
-        </header>
-
         {/* Interactieve kaart van Gent */}
         <div className="mx-4 mb-4">
           <MapView />
