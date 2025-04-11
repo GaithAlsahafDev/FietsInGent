@@ -1,5 +1,3 @@
-// src/components/RouteCard.tsx
-
 import React, { useState } from "react";
 import { getDaysAgo } from "../utils/timeUtils";
 
