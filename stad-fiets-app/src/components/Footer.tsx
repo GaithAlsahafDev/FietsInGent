@@ -1,40 +1,40 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import {
+  IoTimeOutline,
+  IoHomeOutline,
+  IoMapOutline,
+  IoPersonOutline,
+} from "react-icons/io5";
 
-// Footer-component die onderaan het scherm blijft plakken.
-// Bevat drie navigatielinks: History, Home en User.
 function Footer() {
+  const location = useLocation();
+
+  const isActive = (path: string) => location.pathname === path;
+
   return (
-    // Nav-element met vaste positie onderaan, witte achtergrond en lichte schaduw
-    <nav className="fixed bottom-0 left-0 w-full bg-white border-t shadow-inner flex justify-around items-center h-14">
-      {/* Link naar de Historypagina */}
-      <Link
-        to="/history"
-        className="text-sm font-semibold text-gray-700 hover:text-blue-600"
-      >
-        History
-      </Link>
-      {/* Link naar de Homepagina */}
-      <Link
-        to="/"
-        className="text-sm font-semibold text-gray-700 hover:text-blue-600"
-      >
-        Home
-      </Link>
-      {/* Link naar de Routespagina */}
-      <Link
-        to="/routes"
-        className="text-sm font-semibold text-gray-700 hover:text-blue-600"
-      >
-        Routes
-      </Link>
-      {/* Link naar de Userpagina */}
-      <Link
-        to="/user"
-        className="text-sm font-semibold text-gray-700 hover:text-blue-600"
-      >
-        User
-      </Link>
+    <nav className="fixed bottom-0 left-0 w-full bg-white border-t shadow-inner flex justify-around items-center h-16 z-50">
+      {[
+        { to: "/history", label: "History", icon: <IoTimeOutline /> },
+        { to: "/", label: "Home", icon: <IoHomeOutline /> },
+        { to: "/routes", label: "Routes", icon: <IoMapOutline /> },
+        { to: "/user", label: "User", icon: <IoPersonOutline /> },
+      ].map(({ to, label, icon }) => (
+        <Link
+          key={to}
+          to={to}
+          className={`flex flex-col items-center text-xs font-medium group ${
+            isActive(to) ? "text-blue-600" : "text-gray-700"
+          }`}
+        >
+          <div className="relative h-8 w-8 flex items-center justify-center mb-0.5">
+            <div className="absolute inset-0 rounded-full scale-0 group-hover:scale-100 bg-blue-100 transition-transform duration-200"></div>
+            <div className="z-10 text-lg">{icon}</div>
+          </div>
+          {label}
+        </Link>
+      ))}
     </nav>
   );
 }
+
 export default Footer;
