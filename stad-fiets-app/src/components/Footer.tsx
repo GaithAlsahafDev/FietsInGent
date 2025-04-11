@@ -22,12 +22,14 @@ function Footer() {
         <Link
           key={to}
           to={to}
-          className={`flex flex-col items-center text-xs font-medium group ${
+          className={`flex flex-col items-center text-xs font-medium group transition-colors duration-200 ${
             isActive(to) ? "text-blue-600" : "text-gray-700"
           }`}
         >
+          {/* Icoon in een cirkel met hover + active effect */}
           <div className="relative h-8 w-8 flex items-center justify-center mb-0.5">
-            <div className="absolute inset-0 rounded-full scale-0 group-hover:scale-100 bg-blue-100 transition-transform duration-200"></div>
+            {/* Achtergrondcirkel voor hover en active */}
+            <div className="absolute inset-0 rounded-full bg-blue-100 scale-0 group-hover:scale-100 group-active:scale-100 transition-transform duration-200 ease-out"></div>
             <div className="z-10 text-lg">{icon}</div>
           </div>
           {label}

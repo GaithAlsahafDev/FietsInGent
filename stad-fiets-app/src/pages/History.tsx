@@ -21,18 +21,35 @@ const History: React.FC = () => {
         name: "Golden Gate Park Loop",
         distance: "9.4 mi",
         date: "2023-07-01T10:00:00Z",
+        details: {
+          locaties: ["Stadspoort", "Waterkant", "Centraal Park"],
+          aantalPersonen: 3,
+          duur: 45,
+          toegankelijkheid: "Rolstoelvriendelijk",
+        },
       },
       {
         id: "2",
         name: "Marin Headlands Loop",
         distance: "18.3 mi",
         date: "2023-06-20T12:00:00Z",
+        // géén details hier
       },
       {
         id: "3",
         name: "Sausalito to Mill Valley",
         distance: "10.5 mi",
         date: "2023-07-05T09:00:00Z",
+        details: {
+          locaties: [
+            "Sausalito Pier",
+            "Bridge Viewpoint",
+            "Mill Valley Centrum",
+          ],
+          aantalPersonen: 1,
+          duur: 32,
+          toegankelijkheid: "Niet toegankelijk voor rolstoelen",
+        },
       },
     ];
 
