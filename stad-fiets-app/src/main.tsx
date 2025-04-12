@@ -5,9 +5,10 @@ import { createBrowserRouter, RouterProvider, } from 'react-router-dom';
 import RootLayout from './layouts/RootLayout.tsx';
 import HomePage from './pages/HomePage.tsx';
 import HistoryPage from './pages/History.tsx';
-import User from './pages/User.tsx';
+import User from './pages/UserPage.tsx';
 import NavigationPage from './pages/NavigationPage.tsx';
 import RoutesPage from './pages/RoutesPage.tsx';
+//import AuthPopup from './pages/AuthPopup.tsx';
 
 const browserRouter = createBrowserRouter([
   {
@@ -23,7 +24,8 @@ const browserRouter = createBrowserRouter([
       },
       {
         path: "/user",
-        element: <User />,
+        element: <User></User>,
+        
       },
       {
         path: "/navigation",
