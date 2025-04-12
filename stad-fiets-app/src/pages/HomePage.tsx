@@ -4,24 +4,52 @@ import RouteList from '../components/RouteList';
 import StartNavigationButton from '../components/StartNavigationButton';
 import MapView from '../components/MapView';
 
-// Lijst van beschikbare filters (mockdata)
-const filters = ['All', 'innovatief wonen', 'stadsontwikkeling', 'groene initiatieven'];
+// Nieuwe afstandsfilters in kilometers
+const filters = ['All', '0-5 km', '5-10 km','10+ km'];
 
-// Lijst van routes met bijhorende categorieën (tags)
+// Dummydata van routes met afstand in kilometers en coördinaten voor op de kaart
 const dummyRoutes = [
-  { id: 1, title: 'Groenpalen cycling route', distance: '9.1 miles', tags: ['groene initiatieven'] },
-  { id: 2, title: 'Golden Gate Bridge route', distance: '10.2 miles', tags: ['innovatief wonen'] },
-  { id: 3, title: 'Groene Gordel Gent', distance: '6.5 miles', tags: ['stadsontwikkeling'] },
+  {
+    id: 1,
+    title: 'Groenpalen cycling route',
+    distanceKm: 2.5,
+    routeCoordinates: [
+      [51.054, 3.717],
+      [51.055, 3.719],
+      [51.056, 3.721],
+    ] as [number, number][],
+  },
+  {
+    id: 2,
+    title: 'Golden Gate Bridge route',
+    distanceKm: 4.2,
+    routeCoordinates: [
+      [51.06, 3.72],
+      [51.061, 3.722],
+      [51.062, 3.725],
+    ] as [number, number][],
+  },
+  {
+    id: 3,
+    title: 'Groene Gordel Gent',
+    distanceKm: 6.8,
+    routeCoordinates: [
+      [51.058, 3.73],
+      [51.059, 3.733],
+      [51.06, 3.736],
+    ] as [number, number][],
+  },
 ];
 
+
 export default function HomePage() {
-  // Ondersteunt meerdere filters tegelijk (dus array, niet string)
+  // Ondersteunt meerdere afstandsfilters (meerdere tegelijk mogelijk, behalve "All")
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
 
   // Wanneer een filter geklikt wordt:
-  // - Als "All" gekozen wordt, worden andere filters gereset
-  // - Als een andere filter gekozen wordt, wordt "All" automatisch uitgeschakeld
+  // - "All" selecteert alle routes en schakelt de andere uit
+  // - Als een andere filter gekozen wordt, wordt "All" gedeactiveerd
   const handleFilterClick = (filter: string) => {
     if (filter === 'All') {
       setSelectedFilters(['All']);
@@ -49,37 +77,35 @@ export default function HomePage() {
   // Routes en de startknop worden enkel getoond als er een filter is gekozen
   const showRoutesAndButton = selectedFilters.length > 0;
 
-  // Filter de routes afhankelijk van de gekozen filters
+  // Filter de routes op basis van afstand (in kilometers)
   const filteredRoutes =
     selectedFilters.includes('All') || selectedFilters.length === 0
       ? dummyRoutes
-      : dummyRoutes.filter(route =>
-          route.tags.some(tag => selectedFilters.includes(tag))
-        );
+      : dummyRoutes.filter((route) => {
+          return selectedFilters.some((filter) => {
+            if (filter === '0-5 km') return route.distanceKm < 3;
+            if (filter === '5-10 km') return route.distanceKm >= 3 && route.distanceKm < 5;
+            if (filter === '10+ km') return route.distanceKm > 7;
+            return false;
+          });
+        });
+
+  // Zoek de geselecteerde route om door te geven aan de kaart
+  const selectedRoute = filteredRoutes.find((r) => r.id === selectedRouteId);
 
   return (
-    /* 
-      Structuur van de pagina:
-      1) flex-col + min-h-screen voor een volledige hoogte
-      2) pb-20 om ruimte te voorzien voor de vaste footer
-      3) items-center + justify-start om de inhoud netjes te centreren en bovenaan te beginnen
-    */
     <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start">
-      
-      {/* Container voor mobiel formaat: max-w-md */}
       <div className="w-full max-w-md flex-grow">
-        
-        {/* Titelbalk */}
         <header className="bg-white shadow-sm p-4 mb-4">
           <h1 className="text-2xl font-bold text-gray-800 text-center">Fiets in Gent</h1>
         </header>
 
-        {/* Interactieve kaart van Gent */}
+        {/* Interactieve kaart van Gent met eventueel geselecteerde route */}
         <div className="mx-4 mb-4">
-          <MapView />
+          <MapView selectedRoute={selectedRoute} />
         </div>
 
-        {/* 🔘 Keuze van filters */}
+        {/* Afstandsfilters */}
         <FilterBar
           filters={filters}
           selectedFilter={selectedFilters}

@@ -1,39 +1,65 @@
-// Import van benodigde componenten van React Leaflet en Leaflet zelf
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+// Import van React Leaflet componenten en types
+import { MapContainer, TileLayer, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
-import L from 'leaflet';
-import markerIcon from 'leaflet/dist/images/marker-icon.png';
-import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+import StartMarker from './markeer/StartMarker';
+import EndMarker from './markeer/EndMarker';
 
-//  Fix voor het standaard marker-icoon zodat het goed weergegeven wordt
-let DefaultIcon = L.icon({
-  iconUrl: markerIcon,
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
-L.Marker.prototype.options.icon = DefaultIcon;
+// Types voor de ontvangen props
+interface MapViewProps {
+  selectedRoute?: {
+    id: number;
+    title: string;
+    distanceKm: number;
+    routeCoordinates: [number, number][];
+  };
+}
 
-//  Component die een kleine kaart toont in de homepage met een marker in Gent
-const MapView = () => {
-  // Coördinaten van het centrum van Gent
-  const gentCenter: [number, number] = [51.054342, 3.717424];
+// Kleine component om automatisch naar een positie te centreren
+function MapFocus({ coordinates }: { coordinates: [number, number] }) {
+  const map = useMap();
+  map.setView(coordinates, 15);
+  return null;
+}
+
+// Component voor het weergeven van een kaart met een route
+const MapView = ({ selectedRoute }: MapViewProps) => {
+  const defaultCenter: [number, number] = [51.054342, 3.717424]; // Centrum van Gent
+
+  const shouldShowRoute = !!selectedRoute;
+
+  const routeStart = shouldShowRoute ? selectedRoute!.routeCoordinates[0] : defaultCenter;
+  const routeEnd = shouldShowRoute
+    ? selectedRoute!.routeCoordinates[selectedRoute!.routeCoordinates.length - 1]
+    : defaultCenter;
 
   return (
-    // Container met vaste hoogte en afgeronde hoeken
+    // Container van de kaart met vaste hoogte
     <div className="w-full h-56 rounded-xl overflow-hidden shadow-inner">
-      {/* MapContainer is de hoofdcomponent van Leaflet */}
-      <MapContainer center={gentCenter} zoom={13} className="w-full h-full z-0">
-        {/* OpenStreetMap tiles worden gebruikt als achtergrond */}
+      <MapContainer center={defaultCenter} zoom={13} className="w-full h-full z-0">
+        {/* Laag van OpenStreetMap */}
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Marker op het midden van de kaart met een popup */}
-        <Marker position={gentCenter}>
-          <Popup>Welkom in Gent</Popup>
-        </Marker>
+        {/* Route tekenen indien geselecteerd */}
+        {shouldShowRoute && (
+          <>
+            <Polyline
+              positions={selectedRoute!.routeCoordinates}
+              pathOptions={{ color: 'blue', weight: 4 }}
+            />
+
+            {/* Beginpunt van de route met speciaal icoon */}
+            <StartMarker position={routeStart} />
+
+            {/* Eindpunt van de route met speciaal icoon */}
+            <EndMarker position={routeEnd} />
+
+            {/* Verplaats kaart naar startpunt */}
+            <MapFocus coordinates={routeStart} />
+          </>
+        )}
       </MapContainer>
     </div>
   );
