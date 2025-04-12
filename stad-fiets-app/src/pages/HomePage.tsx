@@ -39,26 +39,43 @@ export default function HomePage() {
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
   const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
 
+  // State voor fade-in / fade-out van de routelijst
+  const [visibleRoutes, setVisibleRoutes] = useState(dummyRoutes);
+  const [isVisible, setIsVisible] = useState(true);
+
   // Wanneer een filter geklikt wordt:
   // - Als "All" gekozen wordt, worden andere filters gereset
   // - Als een andere filter gekozen wordt, wordt "All" automatisch uitgeschakeld
   const handleFilterClick = (filter: string) => {
-    if (filter === "All") {
-      setSelectedFilters(["All"]);
-      setSelectedRouteId(null);
-    } else {
+    setIsVisible(false); // trigger fade-out
+
+    setTimeout(() => {
       let newFilters = [...selectedFilters];
-      if (newFilters.includes("All")) {
-        newFilters = [];
-      }
-      if (newFilters.includes(filter)) {
-        newFilters = newFilters.filter((f) => f !== filter);
+      let filtered = dummyRoutes;
+
+      if (filter === "All") {
+        newFilters = ["All"];
       } else {
-        newFilters.push(filter);
+        if (newFilters.includes("All")) newFilters = [];
+
+        if (newFilters.includes(filter)) {
+          newFilters = newFilters.filter((f) => f !== filter);
+        } else {
+          newFilters.push(filter);
+        }
+
+        if (newFilters.length > 0) {
+          filtered = dummyRoutes.filter((route) =>
+            route.tags.some((tag) => newFilters.includes(tag))
+          );
+        }
       }
+
       setSelectedFilters(newFilters);
       setSelectedRouteId(null);
-    }
+      setVisibleRoutes(filtered);
+      setIsVisible(true); // trigger fade-in
+    }, 200); // wacht op fade-out
   };
 
   // Als een route geselecteerd wordt, onthouden we die
@@ -69,14 +86,7 @@ export default function HomePage() {
   // Routes en de startknop worden enkel getoond als er een filter is gekozen
   const showRoutesAndButton = selectedFilters.length > 0;
 
-  // Filter de routes afhankelijk van de gekozen filters
-  const filteredRoutes =
-    selectedFilters.includes("All") || selectedFilters.length === 0
-      ? dummyRoutes
-      : dummyRoutes.filter((route) =>
-          route.tags.some((tag) => selectedFilters.includes(tag))
-        );
-
+  // Filter de routes afhankelijk van de gekozen filters (verplaatst naar state)
   return (
     /* 
       Structuur van de pagina:
@@ -101,14 +111,18 @@ export default function HomePage() {
 
         {/* Lijst van routes + knop om te starten (enkel tonen indien filter gekozen is) */}
         {showRoutesAndButton && (
-          <>
+          <div
+            className={`transition-opacity duration-300 ${
+              isVisible ? "opacity-100" : "opacity-0"
+            }`}
+          >
             <RouteList
-              routes={filteredRoutes}
+              routes={visibleRoutes}
               selectedRouteId={selectedRouteId}
               onRouteClick={handleRouteClick}
             />
             <StartNavigationButton enabled={!!selectedRouteId} />
-          </>
+          </div>
         )}
       </div>
     </div>
