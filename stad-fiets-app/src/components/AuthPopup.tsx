@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 interface AuthPopupProps {
+  autoOpen?: boolean;
   onSuccess: () => void;
   onCancel: () => void;
   onLogin: (email: string, password: string) => { success: boolean; message: string };
@@ -11,12 +12,21 @@ interface AuthPopupProps {
     wachtwoord: string;
     gsm: string;
     woonplaats: string;
-    leeftijd: number;
+    geboortedatum: string;
   }) => { success: boolean; message: string };
 }
 
-const AuthPopup: React.FC<AuthPopupProps> = ({ onSuccess, onCancel, onLogin, onRegister }) => {
-  const [isRegistering, setIsRegistering] = useState(false);
+const AuthPopup: React.FC<AuthPopupProps> = ({
+  autoOpen = false,
+  onSuccess,
+  onCancel,
+  onLogin,
+  onRegister,
+}) => {
+  const [showModal, setShowModal] = useState(autoOpen);
+  const [isLogin, setIsLogin] = useState(true);
+  const [error, setError] = useState('');
+
   const [formData, setFormData] = useState({
     voornaam: '',
     achternaam: '',
@@ -24,69 +34,198 @@ const AuthPopup: React.FC<AuthPopupProps> = ({ onSuccess, onCancel, onLogin, onR
     wachtwoord: '',
     gsm: '',
     woonplaats: '',
-    leeftijd: '',
+    geboortedatum: '',
   });
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  useEffect(() => {
+    if (autoOpen) setShowModal(true);
+  }, [autoOpen]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isRegistering) {
-      const result = onRegister({
-        ...formData,
-        leeftijd: parseInt(formData.leeftijd),
-      });
-      if (result.success) onSuccess();
-      else alert(result.message);
-    } else {
+    setError('');
+
+    if (isLogin) {
       const result = onLogin(formData.email, formData.wachtwoord);
-      if (result.success) onSuccess();
-      else alert(result.message);
+      if (result.success) {
+        setShowModal(false);
+        onSuccess();
+      } else {
+        setError(result.message);
+      }
+    } else {
+      const result = onRegister(formData);
+      if (result.success) {
+        setShowModal(false);
+        onSuccess();
+      } else {
+        setError(result.message);
+      }
     }
   };
 
+  const handleClose = () => {
+    setShowModal(false);
+    onCancel();
+  };
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white rounded-xl shadow-lg w-full max-w-md p-6">
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">
-            {isRegistering ? 'Registreren' : 'Inloggen'}
-          </h2>
-          <button onClick={onCancel} className="text-gray-500 hover:text-red-500 text-xl">
-            &times;
-          </button>
-        </div>
+    <>
+      {!autoOpen && (
+        <button
+          onClick={() => setShowModal(true)}
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg shadow-md hover:bg-blue-700 transition"
+        >
+          Login / Registreer
+        </button>
+      )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {isRegistering && (
-            <>
-              <input name="voornaam" placeholder="Voornaam" onChange={handleChange} required className="input" />
-              <input name="achternaam" placeholder="Achternaam" onChange={handleChange} required className="input" />
-              <input name="gsm" placeholder="GSM" onChange={handleChange} required className="input" />
-              <input name="woonplaats" placeholder="Woonplaats" onChange={handleChange} required className="input" />
-              <input name="leeftijd" placeholder="Leeftijd" type="number" onChange={handleChange} required className="input" />
-            </>
-          )}
-          <input name="email" placeholder="E-mail" type="email" onChange={handleChange} required className="input" />
-          <input name="wachtwoord" placeholder="Wachtwoord" type="password" onChange={handleChange} required className="input" />
+      {showModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
+          <div className="bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative">
+            <button
+              onClick={handleClose}
+              className="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold"
+            >
+              &times;
+            </button>
 
-          <button type="submit" className="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700">
-            {isRegistering ? 'Registreer' : 'Log in'}
-          </button>
-        </form>
+            <h2 className="text-2xl font-bold text-center mb-4">
+              {isLogin ? 'Login' : 'Registreren'}
+            </h2>
 
-        <div className="mt-4 text-center">
-          <button
-            onClick={() => setIsRegistering(!isRegistering)}
-            className="text-sm text-blue-600 hover:underline"
-          >
-            {isRegistering ? 'Al een account? Log in' : 'Nog geen account? Registreer hier'}
-          </button>
-        </div>
+            <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+  {!isLogin && (
+    <>
+      <div className="flex flex-col">
+        <label htmlFor="voornaam" className="text-sm font-medium text-gray-700">Voornaam</label>
+        <input
+          className="input"
+          type="text"
+          id="voornaam"
+          name="voornaam"
+          onChange={handleInputChange}
+          required
+        />
       </div>
-    </div>
+
+      <div className="flex flex-col">
+        <label htmlFor="achternaam" className="text-sm font-medium text-gray-700">Achternaam</label>
+        <input
+          className="input"
+          type="text"
+          id="achternaam"
+          name="achternaam"
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+
+      <div className="flex flex-col">
+        <label htmlFor="gsm" className="text-sm font-medium text-gray-700">GSM nummer</label>
+        <input
+          className="input"
+          type="tel"
+          id="gsm"
+          name="gsm"
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+
+      <div className="flex flex-col">
+        <label htmlFor="woonplaats" className="text-sm font-medium text-gray-700">Woonplaats</label>
+        <input
+          className="input"
+          type="text"
+          id="woonplaats"
+          name="woonplaats"
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+
+      <div className="flex flex-col">
+        <label htmlFor="geboortedatum" className="text-sm font-medium text-gray-700">Geboortedatum</label>
+        <input
+          className="input"
+          type="date"
+          id="geboortedatum"
+          name="geboortedatum"
+          onChange={handleInputChange}
+          required
+        />
+      </div>
+    </>
+  )}
+
+  <div className="flex flex-col">
+    <label htmlFor="email" className="text-sm font-medium text-gray-700">E-mailadres</label>
+    <input
+      className="input"
+      type="email"
+      id="email"
+      name="email"
+      onChange={handleInputChange}
+      required
+    />
+  </div>
+
+  <div className="flex flex-col">
+    <label htmlFor="wachtwoord" className="text-sm font-medium text-gray-700">Wachtwoord</label>
+    <input
+      className="input"
+      type="password"
+      id="wachtwoord"
+      name="wachtwoord"
+      onChange={handleInputChange}
+      required
+    />
+  </div>
+
+  {error && <p className="text-red-500 text-sm text-center">{error}</p>}
+
+  <button
+    type="submit"
+    className="bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+  >
+    {isLogin ? 'Inloggen' : 'Account aanmaken'}
+  </button>
+</form>
+
+
+            <p className="text-center mt-4 text-sm">
+              {isLogin ? (
+                <>
+                  Nog geen account?{' '}
+                  <span
+                    className="text-blue-600 hover:underline cursor-pointer"
+                    onClick={() => setIsLogin(false)}
+                  >
+                    Registreer hier
+                  </span>
+                </>
+              ) : (
+                <>
+                  Al een account?{' '}
+                  <span
+                    className="text-blue-600 hover:underline cursor-pointer"
+                    onClick={() => setIsLogin(true)}
+                  >
+                    Log in
+                  </span>
+                </>
+              )}
+            </p>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
