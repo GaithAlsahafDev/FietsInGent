@@ -12,31 +12,33 @@ const dummyRoutes = [
   {
     id: 1,
     title: "Groenpalen cycling route",
-    distanceKm: 2.5,
+    distanceKm: 6.8,
     routeCoordinates: [
-      [51.054, 3.717],
-      [51.055, 3.719],
-      [51.056, 3.721],
+      [51.067972, 3.732643],
+      [51.067894, 3.729473],
+      [51.06778, 3.728255],
+      [51.065268, 3.71921],
+      [51.059729, 3.711657],
+      [51.060764, 3.709501],
     ] as [number, number][],
   },
   {
     id: 2,
     title: "Golden Gate Bridge route",
-    distanceKm: 4.2,
+    distanceKm: 15.2,
     routeCoordinates: [
-      [51.06, 3.72],
-      [51.061, 3.722],
-      [51.062, 3.725],
+      [51.056198, 3.73869],
+      [51.052239, 3.74047],
+      [51.047558, 3.745759],
     ] as [number, number][],
   },
   {
     id: 3,
     title: "Groene Gordel Gent",
-    distanceKm: 6.8,
+    distanceKm: 2.5,
     routeCoordinates: [
-      [51.058, 3.73],
-      [51.059, 3.733],
-      [51.06, 3.736],
+      [51.062272, 3.717815],
+      [51.059379, 3.718685],
     ] as [number, number][],
   },
 ];
@@ -82,10 +84,10 @@ export default function HomePage() {
       ? dummyRoutes
       : dummyRoutes.filter((route) => {
           return selectedFilters.some((filter) => {
-            if (filter === "0-5 km") return route.distanceKm < 3;
+            if (filter === "0-5 km") return route.distanceKm < 5;
             if (filter === "5-10 km")
-              return route.distanceKm >= 3 && route.distanceKm < 5;
-            if (filter === "10+ km") return route.distanceKm > 7;
+              return route.distanceKm >= 5 && route.distanceKm < 10;
+            if (filter === "10+ km") return route.distanceKm > 10;
             return false;
           });
         });
