@@ -28,7 +28,7 @@ const startIcon = L.divIcon({
 function StartMarker({ position }: StartMarkerProps) {
   return (
     <Marker position={position} icon={startIcon}>
-      <Popup>Startpunt</Popup>
+      <Popup>Start</Popup>
     </Marker>
   );
 }

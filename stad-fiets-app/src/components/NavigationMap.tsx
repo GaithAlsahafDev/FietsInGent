@@ -1,20 +1,19 @@
-// Import van componenten uit React & React Leaflet
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   MapContainer,
   TileLayer,
   Marker,
   Polyline,
   Popup,
-  useMap,
 } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import UserLocationMarker from "./markeer/UserLocationMarker";
 
-// Standaard marker-icon instellen zodat deze correct werkt
+// Stel het standaard marker-icoon in voor Leaflet
 const DefaultIcon = L.icon({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
@@ -24,80 +23,60 @@ const DefaultIcon = L.icon({
 });
 L.Marker.prototype.options.icon = DefaultIcon;
 
-// Startpositie van de kaart (in Klein-Sinaai)
-const center: [number, number] = [51.158, 4.037];
+// De coördinaten van het startpunt van de route
+const routeStart: [number, number] = [51.057340, 3.720970];
 
-//  Voorbeeld van een denkbeeldige route (polyline)
+// Een voorbeeldroute met meerdere punten op de kaart
 const dummyRoute: [number, number][] = [
-  [51.158, 4.037],
-  [51.1585, 4.0385],
-  [51.159, 4.0405],
-  [51.1595, 4.043],
-  [51.16, 4.046],
-  [51.1605, 4.049],
+  [51.057340, 3.720970],
+  [51.058400, 3.721500],
+  [51.059000, 3.722300],
+  [51.060200, 3.723400],
+  [51.061000, 3.724500],
+  [51.062000, 3.726000],
+  [51.062700, 3.727000],
 ];
-
-// Component die de huidige GPS-locatie van de gebruiker toont op de kaart
-function UserLocationMarker() {
-  const [position, setPosition] = useState<[number, number] | null>(null);
-  const map = useMap();
-
-  useEffect(() => {
-    const watcher = navigator.geolocation.watchPosition(
-      (pos) => {
-        const { latitude, longitude } = pos.coords;
-        const userPos: [number, number] = [latitude, longitude];
-        console.log("Gebruikerspositie:", userPos);
-        setPosition(userPos);
-        map.setView(userPos, 16); // Zoom naar gebruiker
-      },
-      (err) => {
-        console.error("GPS-fout:", err.message);
-      },
-      {
-        enableHighAccuracy: true,
-        maximumAge: 10000,
-        timeout: 5000,
-      }
-    );
-
-    return () => navigator.geolocation.clearWatch(watcher);
-  }, [map]);
-
-  // Toon marker alleen als er een positie beschikbaar is
-  return position ? (
-    <Marker position={position}>
-      <Popup>Jij bent hier!</Popup>
-    </Marker>
-  ) : null;
-}
 
 // Hoofdcomponent voor de navigatiekaart
 const NavigationMap = () => {
+  // Opslaan van de huidige positie van de gebruiker
+  const [userPos, setUserPos] = useState<[number, number] | null>(null);
+
   return (
     <div className="w-full h-screen z-0">
-      <MapContainer center={center} zoom={15} className="w-full h-full z-0">
-        {/* Kaartachtergrond via OpenStreetMap */}
+      <MapContainer center={routeStart} zoom={15} className="w-full h-full z-0">
+        {/* Basiskaart van OpenStreetMap */}
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
+          attribution='&copy; OpenStreetMap contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* Teken de route als een blauwe lijn */}
+        {/* Teken de blauwe lijn van de route */}
         <Polyline pathOptions={{ color: "blue", weight: 4 }} positions={dummyRoute} />
 
-        {/* Marker aan het begin van de route */}
+        {/* Deze code werkte niet*/
+        
+        /*Als de locatie van de gebruiker beschikbaar is, teken een lijn van zijn locatie naar 
+        het beginpunt en vervolgens naar het eindpunt*/}
+        {userPos && (
+          <Polyline
+            pathOptions={{ color: "red", weight: 4, dashArray: "5, 10" }}
+            positions={[userPos, ...dummyRoute]}
+          />
+        )}
+
+        {/* Marker voor het startpunt */}
         <Marker position={dummyRoute[0]}>
           <Popup>Startpunt</Popup>
         </Marker>
 
-        {/* Marker aan het einde van de route */}
+        {/* Marker voor het eindpunt */}
         <Marker position={dummyRoute[dummyRoute.length - 1]}>
           <Popup>Eindpunt</Popup>
         </Marker>
 
-        {/* Marker van de gebruiker die live beweegt */}
-        <UserLocationMarker />
+        {/* Marker die de locatie van de gebruiker toont */}
+        <UserLocationMarker onPositionUpdate={setUserPos} />
       </MapContainer>
     </div>
   );

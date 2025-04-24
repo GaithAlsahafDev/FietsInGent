@@ -29,7 +29,7 @@ interface UserMarkerProps {
 function UserMarker({ position }: UserMarkerProps) {
   return (
     <Marker position={position} icon={userIcon}>
-      <Popup>Je huidige locatie</Popup>
+      <Popup>Your current location</Popup>
     </Marker>
   );
 }
