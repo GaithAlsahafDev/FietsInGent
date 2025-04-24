@@ -84,7 +84,10 @@ const NavigationMap = () => {
         />
 
         {/* Teken de route als een blauwe lijn */}
-        <Polyline pathOptions={{ color: "blue", weight: 4 }} positions={dummyRoute} />
+        <Polyline
+          pathOptions={{ color: "blue", weight: 4 }}
+          positions={dummyRoute}
+        />
 
         {/* Marker aan het begin van de route */}
         <Marker position={dummyRoute[0]}>

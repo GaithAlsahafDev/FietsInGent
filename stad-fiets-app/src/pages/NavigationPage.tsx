@@ -1,39 +1,31 @@
 // Import van benodigde componenten en Leaflet assets
-import { MapContainer, TileLayer, Marker, Polyline, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Polyline } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import L from "leaflet";
-import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
+import StartMarker from "../components/markeer/StartMarker";
+import EndMarker from "../components/markeer/EndMarker";
+import UserLocationMarker from "../components/markeer/UserLocationMarker";
 
-// Standaard marker instellen zodat deze correct weergegeven wordt in TypeScript
-const DefaultIcon = L.icon({
-  iconUrl: markerIcon,
-  iconRetinaUrl: markerIcon2x,
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
-L.Marker.prototype.options.icon = DefaultIcon;
+// Startpositie van de kaart (centrum van de route)
+const center: [number, number] = [51.06, 3.72]; // In de buurt van Gent
 
-// Startpositie van de kaart
-const center: [number, number] = [51.158, 4.037];
-
-// Voorbeeldroute bestaande uit meerdere coördinaten
-const dummyRoute: [number, number][] = [
-  [51.158, 4.037],
-  [51.16, 4.04],
-  [51.162, 4.045],
-  [51.165, 4.05],
+// Een voorbeeldroute (Groene Gordel Gent - dummy)
+const route: [number, number][] = [
+  [51.06, 3.72],
+  [51.061, 3.723],
+  [51.063, 3.725],
+  [51.065, 3.727],
+  [51.066, 3.73],
 ];
 
-// Component die een kaart toont met een voorbeeldroute
-const NavigationMap = () => {
+// Component die een kaart toont met:
+// - Blauwe route
+// - Start- en eindmarker
+// - Live positie van de gebruiker (witte cirkel met "me")
+const NavigationPage = () => {
   return (
     <div className="w-full h-screen z-0">
       {/* MapContainer definieert het Leaflet-kaartgebied */}
       <MapContainer center={center} zoom={15} className="w-full h-full z-0">
-        
         {/* Achtergrondlaag van de kaart via OpenStreetMap */}
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
@@ -41,20 +33,22 @@ const NavigationMap = () => {
         />
 
         {/* Polyline tekent de route als een blauwe lijn op de kaart */}
-        <Polyline pathOptions={{ color: "blue", weight: 4 }} positions={dummyRoute} />
+        <Polyline
+          pathOptions={{ color: "blue", weight: 4 }}
+          positions={route}
+        />
 
-        {/* Marker aan het begin van de route */}
-        <Marker position={dummyRoute[0]}>
-          <Popup>Startpunt</Popup>
-        </Marker>
+        {/* Startpunt met label S */}
+        <StartMarker position={route[0]} />
 
-        {/* Marker aan het einde van de route */}
-        <Marker position={dummyRoute[dummyRoute.length - 1]}>
-          <Popup>Eindpunt</Popup>
-        </Marker>
+        {/* Eindpunt met label E */}
+        <EndMarker position={route[route.length - 1]} />
+
+        {/* Me - huidige locatie van de gebruiker */}
+        <UserLocationMarker />
       </MapContainer>
     </div>
   );
 };
 
-export default NavigationMap;
+export default NavigationPage;

@@ -9,7 +9,7 @@ import { useLocation } from "react-router-dom";
 
 // Dit is de RootLayout component die wordt gebruikt in de app.
 const routeTitles: { [key: string]: string } = {
-  "/": "Home",
+  "/": "Fiets in Gent",
   "/history": "History",
   "/routes": "Routes",
   "/user": "User",

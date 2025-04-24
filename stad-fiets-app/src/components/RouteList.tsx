@@ -2,7 +2,7 @@
 interface Route {
   id: number;
   title: string;
-  distance: string;
+  distanceKm: number;
 }
 
 // Props voor de RouteList component
@@ -38,7 +38,7 @@ function RouteList({ routes, selectedRouteId, onRouteClick }: RouteListProps) {
           {/* Titel en afstand van de route */}
           <div>
             <h3 className="font-semibold text-gray-800">{route.title}</h3>
-            <p className="text-sm text-gray-500">{route.distance}</p>
+            <p className="text-sm text-gray-500">{route.distanceKm} km</p>
           </div>
 
           {/* Pijl naar rechts als visuele indicatie */}
