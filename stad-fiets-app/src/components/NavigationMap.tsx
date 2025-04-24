@@ -54,6 +54,17 @@ const NavigationMap = () => {
         {/* Teken de blauwe lijn van de route */}
         <Polyline pathOptions={{ color: "blue", weight: 4 }} positions={dummyRoute} />
 
+        {/* Deze code werkte niet*/
+        
+        /*Als de locatie van de gebruiker beschikbaar is, teken een lijn van zijn locatie naar 
+        het beginpunt en vervolgens naar het eindpunt*/}
+        {userPos && (
+          <Polyline
+            pathOptions={{ color: "red", weight: 4, dashArray: "5, 10" }}
+            positions={[userPos, ...dummyRoute]}
+          />
+        )}
+
         {/* Marker voor het startpunt */}
         <Marker position={dummyRoute[0]}>
           <Popup>Startpunt</Popup>
