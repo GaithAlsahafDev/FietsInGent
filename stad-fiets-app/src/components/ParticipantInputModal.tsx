@@ -23,12 +23,12 @@ function ParticipantInputModal({ onClose, onConfirm }: ParticipantInputModalProp
 
     // Valideer of de invoer een positief getal is
     if (isNaN(parsed) || parsed <= 0) {
-      setError("Voer een geldig positief getal in.");
+      setError("Enter a valid positive number.");
       return;
     }
 
     // Sla het aantal deelnemers op in localStorage
-    localStorage.setItem("aantalDeelnemers", parsed.toString());
+    localStorage.setItem("Number of Participants", parsed.toString());
 
     // Voer optionele bevestigingsactie uit
     onConfirm(parsed);
@@ -44,14 +44,14 @@ function ParticipantInputModal({ onClose, onConfirm }: ParticipantInputModalProp
     // Overlay voor de modaal (donkere achtergrond)
     <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
       <div className="bg-white rounded-lg shadow-lg p-6 w-80">
-        <h2 className="text-xl font-bold mb-4">Aantal deelnemers</h2>
+        <h2 className="text-xl font-bold mb-4">Number of Participants</h2>
 
         {/* Invoerveld voor het aantal deelnemers */}
         <input
           type="number"
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
-          placeholder="Bijv. 3"
+          placeholder="For example, 3"
           className="w-full border border-gray-300 rounded px-3 py-2 mb-2"
         />
 
@@ -60,10 +60,8 @@ function ParticipantInputModal({ onClose, onConfirm }: ParticipantInputModalProp
 
         {/* Knoppen om te annuleren of te bevestigen */}
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Annuleren</button>
-          <button onClick={handleConfirm} className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
-            Bevestigen
-          </button>
+          <button onClick={onClose} className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300">Cancel</button>
+          <button onClick={handleConfirm} className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Confirm</button>
         </div>
       </div>
     </div>
