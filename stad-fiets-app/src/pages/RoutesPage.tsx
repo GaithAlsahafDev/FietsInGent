@@ -1,16 +1,17 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import LocatieInfo from '../components/LocatieInfo';
 import FilterBar from '../components/FilterBar';
 
-// defineer data van locatie
+// defineer de locatie
 interface LocatieData {
+  id: string; 
   naam: string;
   toegangsprijs: string;
   toegankelijkheid: string;
   beschrijving: string;
 }
 
-// defineer data van route
+// defineer de route
 interface RouteData {
   id: string;
   routenaam: string;
@@ -26,13 +27,14 @@ const RouteThema: React.FC = () => {
   const filterOptions = ['all', '0-5km', '5-10km', '>10km'];
   const [selectedFilters, setSelectedFilters] = useState<string[]>(['all']);
 
-  // mock data 
+  // mock data
   const [routes] = useState<RouteData[]>([
     {
       id: "1",
       routenaam: "Route 1",
       locaties: [
         {
+          id: "loc1",
           naam: "locatie 1",
           toegangsprijs: "gratis",
           toegankelijkheid: "ok",
@@ -49,12 +51,14 @@ const RouteThema: React.FC = () => {
       routenaam: "Route 2",
       locaties: [
         {
+          id: "loc2",
           naam: "locatie 2",
           toegangsprijs: "gratis",
           toegankelijkheid: "ok",
           beschrijving: "Het is heel mooi."
         },
         {
+          id: "loc3",
           naam: "locatie 3",
           toegangsprijs: "gratis",
           toegankelijkheid: "ok",
@@ -71,6 +75,7 @@ const RouteThema: React.FC = () => {
       routenaam: "Route 3",
       locaties: [
         {
+          id: "loc4",
           naam: "locatie 4",
           toegangsprijs: "€15",
           toegankelijkheid: "meeste ok",
@@ -84,12 +89,12 @@ const RouteThema: React.FC = () => {
     }
   ]);
 
-  // status beheer
+  // status beheren
   const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
   const [showLocationInfo, setShowLocationInfo] = useState(false);
   const [currentLocation, setCurrentLocation] = useState<LocatieData | null>(null);
 
-  // route filter
+  // route filteren
   const filteredRoutes = useMemo(() => {
     return routes.filter(route => {
       if (selectedFilters.includes('all')) return true;
@@ -102,7 +107,7 @@ const RouteThema: React.FC = () => {
     });
   }, [routes, selectedFilters]);
 
-  // logic van filter
+  // klik op filter
   const handleFilterClick = (filter: string) => {
     if (filter === 'all') {
       setSelectedFilters(['all']);
@@ -133,78 +138,79 @@ const RouteThema: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col justify-start bg-slate-50">
-      {/* title */}
       <div className="p-4">
         <h2 className="text-center text-lg font-bold text-[#0e141b]">
           Route Pagina
         </h2>
       </div>
 
-      {/* filter */}
       <FilterBar 
         filters={filterOptions}
-        selectedFilter={selectedFilters}
+        selectedFilter={selectedFilters}  
         onFilterClick={handleFilterClick}
       />
 
-      {/* route */}
       <div className="flex flex-col gap-4 px-4 pb-4">
-        {filteredRoutes.map((route) => (
-          <div 
-            key={route.id}
-            onClick={() => handleRouteClick(route.id)}
-            className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
-              expandedRouteId === route.id ? 'ring-2 ring-blue-500' : ''
-            }`}
-          >
-            {/* basis info */}
-            <div className="flex justify-between items-center">
-              <h3 className="text-lg font-bold text-[#0e141b]">
-                {route.routenaam}
-              </h3>
-              <span className="text-gray-500 text-sm">
-                {route.afstand}km. {route.duur}
-              </span>
-            </div>
+        {filteredRoutes.length === 0 ? (
+          <div className="text-center py-4 text-gray-500">
+            Geen Routes gevonden.
+          </div>
+        ) : (
+          filteredRoutes.map((route) => (
+            <div 
+              key={route.id}
+              onClick={() => handleRouteClick(route.id)}
+              className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
+                expandedRouteId === route.id ? 'ring-2 ring-blue-500' : ''
+              }`}
+              aria-expanded={expandedRouteId === route.id}
+            >
+              <div className="flex justify-between items-center">
+                <h3 className="text-lg font-bold text-[#0e141b]">
+                  {route.routenaam}
+                </h3>
+                <span className="text-gray-500 text-sm">
+                  {route.afstand}km. {route.duur}
+                </span>
+              </div>
 
-            {/* meer info */}
-            {expandedRouteId === route.id && (
-              <div className="mt-3 space-y-3 text-sm">
-                {/* locaties */}
-                <div>
-                  <div className="font-semibold text-gray-700 mb-1">Locatie</div>
-                  <div className="space-y-2">
-                    {route.locaties.map((locatie) => (
-                      <button
-                        key={locatie.id}
-                        onClick={(e) => handleLocationClick(e, locatie)}
-                        className="text-blue-600 hover:text-blue-800 hover:underline text-left w-full flex items-start"
-                      >
-                        {/* style van locaties */}
-                        <span className="mr-2">📍</span>
-                        <span>{locatie.naam}</span>
-                      </button>
-                    ))}
+              {expandedRouteId === route.id && (
+                <div className="mt-3 space-y-3 text-sm">
+                  <div>
+                    <div className="font-semibold text-gray-700 mb-1">Locatie</div>
+                    <div className="space-y-2">
+                      {route.locaties.map((locatie) => (
+                        <button
+                          key={locatie.id}
+                          onClick={(e) => handleLocationClick(e, locatie)}
+                          className="text-blue-600 hover:text-blue-800 hover:underline text-left w-full flex items-start"
+                          aria-label={`Bekijk de detail van ${locatie.naam}`}
+                        >
+                          <span className="mr-2">📍</span>
+                          <span>{locatie.naam}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 其他信息 */}
+                  <div className="flex">
+                    <span className="font-semibold text-gray-700 w-20">Datum gemaakt</span>
+                    <span className="text-gray-600">{route.datumGemaakt}</span>
+                  </div>
+
+                  <div>
+                    <div className="font-semibold text-gray-700 mb-1">Omschrijving</div>
+                    <p className="text-gray-600">{route.omschrijving}</p>
                   </div>
                 </div>
-
-                {/* andere info */}
-                <div className="flex">
-                  <span className="font-semibold text-gray-700 w-20">Datum gemaakt</span>
-                  <span className="text-gray-600">{route.datumGemaakt}</span>
-                </div>
-
-                <div>
-                  <div className="font-semibold text-gray-700 mb-1">Omschrijving</div>
-                  <p className="text-gray-600">{route.omschrijving}</p>
-                </div>
-              </div>
-            )}
-          </div>
-        ))}
+              )}
+            </div>
+          ))
+        )}
       </div>
 
-      {/* Locatie Pop-ups */}
+      {/* 位置信息弹窗 */}
       {showLocationInfo && currentLocation && (
         <LocatieInfo 
           locatie={currentLocation} 
