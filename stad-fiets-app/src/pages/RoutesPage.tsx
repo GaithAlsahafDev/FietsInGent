@@ -193,7 +193,6 @@ const RouteThema: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* 其他信息 */}
                   <div className="flex">
                     <span className="font-semibold text-gray-700 w-20">Datum gemaakt</span>
                     <span className="text-gray-600">{route.datumGemaakt}</span>
@@ -210,7 +209,6 @@ const RouteThema: React.FC = () => {
         )}
       </div>
 
-      {/* 位置信息弹窗 */}
       {showLocationInfo && currentLocation && (
         <LocatieInfo 
           locatie={currentLocation} 
