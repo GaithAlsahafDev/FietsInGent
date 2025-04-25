@@ -5,9 +5,12 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import RootLayout from "./layouts/RootLayout.tsx";
 import HomePage from "./pages/HomePage.tsx";
 import HistoryPage from "./pages/History.tsx";
-import User from "./pages/User.tsx";
+import UserPage from "./pages/UserPage.tsx";
 import NavigationPage from "./pages/NavigationPage.tsx";
 import RoutesPage from "./pages/RoutesPage.tsx";
+
+// AuthProvider import et
+import { AuthProvider } from "./context/AuthContext.tsx";
 
 const browserRouter = createBrowserRouter([
   {
@@ -23,7 +26,7 @@ const browserRouter = createBrowserRouter([
       },
       {
         path: "/user",
-        element: <User />,
+        element: <UserPage />,
       },
       {
         path: "/navigation",
@@ -39,6 +42,9 @@ const browserRouter = createBrowserRouter([
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <RouterProvider router={browserRouter} />
+    {/* Buraya AuthProvider ile sarmalama ekledik */}
+    <AuthProvider>
+      <RouterProvider router={browserRouter} />
+    </AuthProvider>
   </StrictMode>
 );

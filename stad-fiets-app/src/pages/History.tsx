@@ -1,94 +1,98 @@
-// src/pages/History.tsx
-
 import React, { useState, useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
 import RouteCard, { RouteItem } from "../components/RouteCard";
 import RouteDetailPopup from "../components/RouteDetailPopup";
 import Loading from "../components/Loading";
 
-// Geschiedenis pagina: Toont RouteCard-componenten in een lijst.
 const History: React.FC = () => {
+  const { isLoggedIn, logout, openAuthPopup } = useAuth();
   const [routes, setRoutes] = useState<RouteItem[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
-  // State om de geselecteerde route bij te houden (voor popup)
   const [selectedRoute, setSelectedRoute] = useState<RouteItem | null>(null);
 
-  // useEffect: Simuleert een API-aanroep met fake data wanneer de component wordt geladen.
   useEffect(() => {
+    if (!isLoggedIn) return;
+
     const fakeData: RouteItem[] = [
       {
         id: "1",
         name: "Golden Gate Park Loop",
         distance: "9.4 mi",
         date: "2023-07-01T10:00:00Z",
-        details: {
-          locaties: ["Stadspoort", "Waterkant", "Centraal Park"],
-          aantalPersonen: 3,
-          duur: 45,
-          toegankelijkheid: "Rolstoelvriendelijk",
-        },
       },
       {
         id: "2",
         name: "Marin Headlands Loop",
         distance: "18.3 mi",
         date: "2023-06-20T12:00:00Z",
-        // géén details hier
       },
       {
         id: "3",
         name: "Sausalito to Mill Valley",
         distance: "10.5 mi",
         date: "2023-07-05T09:00:00Z",
-        details: {
-          locaties: [
-            "Sausalito Pier",
-            "Bridge Viewpoint",
-            "Mill Valley Centrum",
-          ],
-          aantalPersonen: 1,
-          duur: 32,
-          toegankelijkheid: "Niet toegankelijk voor rolstoelen",
-        },
       },
     ];
 
-    // Simuleert een vertraging (2 seconden) en zet de fake data in de state
+    setLoading(true);
     setTimeout(() => {
       setRoutes(fakeData);
       setLoading(false);
-    }, 2000);
-  }, []);
+    }, 1500);
+  }, [isLoggedIn]);
 
-  // Om de popup met details van de geselecteerde route te sluiten
-  const handleClosePopup = () => {
-    setSelectedRoute(null);
-  };
-
-  // Wordt aangeroepen wanneer op de knop "Show Details" in RouteCard wordt geklikt.
   const handleShowDetails = (route: RouteItem) => {
     setSelectedRoute(route);
   };
 
-  if (loading) {
-    return <Loading />;
-  }
-  if (error) return <div className="p-4 text-red-500">Error: {error}</div>;
+  const handleClosePopup = () => {
+    setSelectedRoute(null);
+  };
 
   return (
-    <div className="min-h-screen flex flex-col justify-start bg-slate-50">
-      {/* Sectie waar de routes worden weergegeven */}
-      <div className="flex flex-col gap-4 px-4">
-        {routes.map((route) => (
-          <RouteCard
-            key={route.id}
-            route={route}
-            onShowDetails={handleShowDetails}
-          />
-        ))}
+    <div className="min-h-screen flex flex-col bg-slate-50">
+      <div className="flex justify-between items-center p-4">
+        <h2 className="text-lg font-bold text-[#0e141b]">History</h2>
+        {isLoggedIn ? (
+          <button
+            onClick={logout}
+            className="text-sm bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700 transition"
+          >
+            Uitloggen
+          </button>
+        ) : (
+          <button
+            onClick={openAuthPopup}
+            className="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition"
+          >
+            Login / Registreer
+          </button>
+        )}
       </div>
 
-      {/* Als er een geselecteerde route is, toon de details in een popup */}
+      {!isLoggedIn ? (
+        <div className="flex flex-col items-center justify-center flex-grow">
+          <p className="text-gray-700 text-center">
+            Log eerst in om je geschiedenis te bekijken.
+          </p>
+        </div>
+      ) : loading ? (
+        <Loading />
+      ) : error ? (
+        <div className="p-4 text-red-500">Error: {error}</div>
+      ) : (
+        <div className="flex flex-col gap-4 px-4 pb-8">
+          {routes.map((route) => (
+            <RouteCard
+              key={route.id}
+              route={route}
+              onShowDetails={handleShowDetails}
+            />
+          ))}
+        </div>
+      )}
+
       {selectedRoute && (
         <RouteDetailPopup route={selectedRoute} onClose={handleClosePopup} />
       )}
