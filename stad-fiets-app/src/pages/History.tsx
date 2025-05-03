@@ -14,32 +14,23 @@ const History: React.FC = () => {
   useEffect(() => {
     if (!isLoggedIn) return;
 
-    const fakeData: RouteItem[] = [
-      {
-        id: "1",
-        name: "Golden Gate Park Loop",
-        distance: "9.4 mi",
-        date: "2023-07-01T10:00:00Z",
-      },
-      {
-        id: "2",
-        name: "Marin Headlands Loop",
-        distance: "18.3 mi",
-        date: "2023-06-20T12:00:00Z",
-      },
-      {
-        id: "3",
-        name: "Sausalito to Mill Valley",
-        distance: "10.5 mi",
-        date: "2023-07-05T09:00:00Z",
-      },
-    ];
-
     setLoading(true);
-    setTimeout(() => {
-      setRoutes(fakeData);
-      setLoading(false);
-    }, 1500);
+    setError("");
+
+    fetch("https://localhost:7133/api/routes/user/1/history")
+      .then((response) => {
+        if (!response.ok) throw new Error("Kon niet ophalen van de routes");
+        return response.json();
+      })
+      .then((data: RouteItem[]) => {
+        setRoutes(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setError("Er ging iets mis bij het ophalen van je geschiedenis.");
+        setLoading(false);
+      });
   }, [isLoggedIn]);
 
   const handleShowDetails = (route: RouteItem) => {
@@ -85,7 +76,7 @@ const History: React.FC = () => {
         <div className="flex flex-col gap-4 px-4 pb-8">
           {routes.map((route) => (
             <RouteCard
-              key={route.id}
+              key={route.routeId}
               route={route}
               onShowDetails={handleShowDetails}
             />

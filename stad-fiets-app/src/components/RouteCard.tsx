@@ -2,19 +2,20 @@ import React from "react";
 import { getDaysAgo } from "../utils/timeUtils";
 
 // Interface voor één enkele route inclusief optionele details
-export interface RouteItem {
-  id: string;
-  name: string;
-  distance: string;
-  date: string;
+export interface RouteDetails {
+  locaties: string[];
+  aantalPersonen: number;
+  duur: number; // in minuten
+  toegankelijkheid: string;
+}
 
-  // Optionele route details (worden getoond in popup)
-  details?: {
-    locaties: string[];
-    aantalPersonen: number;
-    duur: number; // minuten
-    toegankelijkheid: string;
-  };
+export interface RouteItem {
+  routeId: number;
+  name: string;
+  distance: number;
+  description: string;
+  date: string;
+  details: RouteDetails;
 }
 
 interface RouteCardProps {
