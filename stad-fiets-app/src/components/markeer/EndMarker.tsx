@@ -28,7 +28,11 @@ const endIcon = L.divIcon({
 function EndMarker({ position }: EndMarkerProps) {
   return (
     <Marker position={position} icon={endIcon}>
+<<<<<<< HEAD
       <Popup>Eindpunt</Popup>
+=======
+      <Popup>End</Popup>
+>>>>>>> demoBranch
     </Marker>
   );
 }

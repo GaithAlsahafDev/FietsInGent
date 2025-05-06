@@ -3,7 +3,11 @@ import L from "leaflet";
 
 // Custom marker met een witte cirkel en blauwe tekst "Me"
 const userIcon = L.divIcon({
+<<<<<<< HEAD
   className: 'custom-user-icon',
+=======
+  className: "custom-user-icon",
+>>>>>>> demoBranch
   html: `<div style="
     width: 28px;
     height: 28px;
@@ -29,7 +33,11 @@ interface UserMarkerProps {
 function UserMarker({ position }: UserMarkerProps) {
   return (
     <Marker position={position} icon={userIcon}>
+<<<<<<< HEAD
       <Popup>Je huidige locatie</Popup>
+=======
+      <Popup>Your current location</Popup>
+>>>>>>> demoBranch
     </Marker>
   );
 }

@@ -1,17 +1,12 @@
-// src/components/Loading.tsx
-
 import React from "react";
 
 const Loading: React.FC = () => {
+  const text = "even geduld";
+
   return (
-    // We gebruiken een flex layout zodat het in het midden van het scherm wordt geplaatst.
-    <div className="flex items-center justify-center h-screen">
-      {/* Spinner: de animate-spin klasse zorgt voor de animatie.
-                     -ml-1 en mr-3 voegen zijmarges toe.
-                     h-10 w-10 bepaalt de grootte.
-                     text-blue-600: Kleur van de spinner (optioneel aanpasbaar). */}
+    <div className="flex flex-col items-center justify-center min-h-[60vh]">
       <svg
-        className="animate-spin -ml-1 mr-3 h-10 w-10 text-blue-600"
+        className="animate-spin h-10 w-10 text-blue-600 mb-4"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
@@ -30,6 +25,29 @@ const Loading: React.FC = () => {
           d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
         ></path>
       </svg>
+
+      <div className="flex space-x-1 text-lg text-red-600 font-semibold">
+        {text.split("").map((char, index) => (
+          <span
+            key={index}
+            className="opacity-0 animate-fade-in"
+            style={{ animationDelay: `${index * 0.1}s` }}
+          >
+            {char}
+          </span>
+        ))}
+      </div>
+
+      <style>{`
+        @keyframes fade-in {
+          0% { opacity: 0; transform: translateY(10px); }
+          100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+          animation: fade-in 0.4s forwards;
+        }
+      `}</style>
     </div>
   );
 };

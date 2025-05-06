@@ -1,14 +1,26 @@
 import Footer from "../components/Footer";
 import { Outlet } from "react-router-dom";
+import Header from "../components/Header";
+import { useLocation } from "react-router-dom";
+import AuthPopup from "../components/AuthPopup"; // 👈 bunu ekledik
 
-// Layoutcomponent die wordt gebruikt voor alle pagina's.
-// Bevat een <Outlet /> voor de huidige pagina-inhoud
-// en een vaste Footer onderaan.
+const routeTitles: { [key: string]: string } = {
+  "/": "Fiets in Gent",
+  "/history": "History",
+  "/routes": "Routes",
+  "/user": "Mijn Profiel",
+};
+
 function RootLayout() {
+  const location = useLocation();
+  const currentTitle = routeTitles[location.pathname] || "App";
+
   return (
     <div>
-      <Outlet /> {/* Hier wordt de inhoud van de actieve pagina getoond */}
-      <Footer />  {/* Footer die op elke pagina zichtbaar blijft */}
+      <Header title={currentTitle} />
+      <Outlet />
+      <Footer />
+      <AuthPopup /> {/* 👈 mutlaka burada */}
     </div>
   );
 }

@@ -1,8 +1,15 @@
 // Import van React Leaflet componenten en types
+<<<<<<< HEAD
 import { MapContainer, TileLayer, Polyline, useMap } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import StartMarker from './markeer/StartMarker';
 import EndMarker from './markeer/EndMarker';
+=======
+import { MapContainer, TileLayer, Polyline, useMap } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import StartMarker from "./markeer/StartMarker";
+import EndMarker from "./markeer/EndMarker";
+>>>>>>> demoBranch
 
 // Types voor de ontvangen props
 interface MapViewProps {
@@ -27,15 +34,33 @@ const MapView = ({ selectedRoute }: MapViewProps) => {
 
   const shouldShowRoute = !!selectedRoute;
 
+<<<<<<< HEAD
   const routeStart = shouldShowRoute ? selectedRoute!.routeCoordinates[0] : defaultCenter;
   const routeEnd = shouldShowRoute
     ? selectedRoute!.routeCoordinates[selectedRoute!.routeCoordinates.length - 1]
+=======
+  const routeStart = shouldShowRoute
+    ? selectedRoute!.routeCoordinates[0]
+    : defaultCenter;
+  const routeEnd = shouldShowRoute
+    ? selectedRoute!.routeCoordinates[
+        selectedRoute!.routeCoordinates.length - 1
+      ]
+>>>>>>> demoBranch
     : defaultCenter;
 
   return (
     // Container van de kaart met vaste hoogte
     <div className="w-full h-56 rounded-xl overflow-hidden shadow-inner">
+<<<<<<< HEAD
       <MapContainer center={defaultCenter} zoom={13} className="w-full h-full z-0">
+=======
+      <MapContainer
+        center={defaultCenter}
+        zoom={13}
+        className="w-full h-full z-0"
+      >
+>>>>>>> demoBranch
         {/* Laag van OpenStreetMap */}
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
@@ -47,7 +72,11 @@ const MapView = ({ selectedRoute }: MapViewProps) => {
           <>
             <Polyline
               positions={selectedRoute!.routeCoordinates}
+<<<<<<< HEAD
               pathOptions={{ color: 'blue', weight: 4 }}
+=======
+              pathOptions={{ color: "blue", weight: 4 }}
+>>>>>>> demoBranch
             />
 
             {/* Beginpunt van de route met speciaal icoon */}
