@@ -1,87 +1,59 @@
-import { useState } from "react";
+import React from "react";
 import {
-  MapContainer,
-  TileLayer,
+  GoogleMap,
   Marker,
   Polyline,
-  Popup,
-} from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import L from "leaflet";
-import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
-import UserLocationMarker from "./markeer/UserLocationMarker";
+  useLoadScript,
+  BicyclingLayer,
+} from "@react-google-maps/api";
+import { decode } from "@googlemaps/polyline-codec";
+import { useUserLocation } from "../hooks/useUserLocation";
+import { useRoutePolyline } from "../hooks/useRoutePolyline";
 
-// Stel het standaard marker-icoon in voor Leaflet
-const DefaultIcon = L.icon({
-  iconUrl: markerIcon,
-  iconRetinaUrl: markerIcon2x,
-  shadowUrl: markerShadow,
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-});
-L.Marker.prototype.options.icon = DefaultIcon;
-
-// De coördinaten van het startpunt van de route
-const routeStart: [number, number] = [51.05734, 3.72097];
-
-// Een voorbeeldroute met meerdere punten op de kaart
-const dummyRoute: [number, number][] = [
-  [51.05734, 3.72097],
-  [51.0584, 3.7215],
-  [51.059, 3.7223],
-  [51.0602, 3.7234],
-  [51.061, 3.7245],
-  [51.062, 3.726],
-  [51.0627, 3.727],
-];
-
-// Hoofdcomponent voor de navigatiekaart
-const NavigationMap = () => {
-  // Opslaan van de huidige positie van de gebruiker
-  const [userPos, setUserPos] = useState<[number, number] | null>(null);
-
-  return (
-    <div className="w-full h-screen z-0">
-      <MapContainer center={routeStart} zoom={15} className="w-full h-full z-0">
-        {/* Basiskaart van OpenStreetMap */}
-        <TileLayer
-          attribution="&copy; OpenStreetMap contributors"
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-
-        {/* Teken de blauwe lijn van de route */}
-        <Polyline
-          pathOptions={{ color: "blue", weight: 4 }}
-          positions={dummyRoute}
-        />
-
-        {/* Deze code werkte niet*/
-        /*Als de locatie van de gebruiker beschikbaar is, teken een lijn van zijn locatie naar 
-        het beginpunt en vervolgens naar het eindpunt*/}
-        {userPos && (
-          <Polyline
-            pathOptions={{ color: "red", weight: 4, dashArray: "5, 10" }}
-            positions={[userPos, ...dummyRoute]}
-          />
-        )}
-
-        {/* Marker voor het startpunt */}
-        <Marker position={dummyRoute[0]}>
-          <Popup>Startpunt</Popup>
-        </Marker>
-
-        {/* Marker voor het eindpunt */}
-        <Marker position={dummyRoute[dummyRoute.length - 1]}>
-          <Popup>Eindpunt</Popup>
-        </Marker>
-
-        {/* Marker die de locatie van de gebruiker toont */}
-        <UserLocationMarker onPositionUpdate={setUserPos} />
-      </MapContainer>
-    </div>
-  );
+const containerStyle = {
+  width: "100vw",
+  height: "100vh",
 };
 
-export default NavigationMap;
+export default function NavigationMap() {
+  // Google Maps API key via Vite
+  const { isLoaded } = useLoadScript({
+    googleMapsApiKey: import.meta.env.key,
+    libraries: ["places"],
+  });
+
+  const { userLocation } = useUserLocation();
+  const { polyline, coordinates } = useRoutePolyline();
+
+  if (!isLoaded) return <div>Kaart wordt geladen...</div>;
+
+  const decodedPath =
+    polyline != null
+      ? decode(polyline).map(([lat, lng]) => ({ lat, lng }))
+      : [];
+
+  return (
+    <GoogleMap
+      mapContainerStyle={containerStyle}
+      center={userLocation ?? decodedPath[0]}
+      zoom={15}
+    >
+      <BicyclingLayer />
+
+      {userLocation && <Marker position={userLocation} label="Me" />}
+
+      {coordinates.map((coord, index) => (
+        <Marker key={index} position={coord} />
+      ))}
+
+      <Polyline
+        path={decodedPath}
+        options={{
+          strokeColor: "#007BFF",
+          strokeOpacity: 1,
+          strokeWeight: 5,
+        }}
+      />
+    </GoogleMap>
+  );
+}

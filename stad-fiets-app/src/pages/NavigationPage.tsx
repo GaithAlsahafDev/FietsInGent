@@ -1,52 +1,99 @@
-// Import van benodigde componenten en Leaflet assets
-import { MapContainer, TileLayer, Polyline } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import StartMarker from "../components/markeer/StartMarker";
-import EndMarker from "../components/markeer/EndMarker";
-import UserLocationMarker from "../components/markeer/UserLocationMarker";
+import {
+  GoogleMap,
+  Marker,
+  Polyline,
+  useLoadScript,
+  BicyclingLayer,
+} from "@react-google-maps/api";
+import React, { useEffect, useState } from "react";
 
-// Startpositie van de kaart (centrum van de route)
-const center: [number, number] = [51.06, 3.72]; // In de buurt van Gent
+// Startpositie van de kaart (Gent centrum)
+const center = { lat: 51.06, lng: 3.72 };
 
-// Een voorbeeldroute (Groene Gordel Gent - dummy)
-const route: [number, number][] = [
-  [51.06, 3.72],
-  [51.061, 3.723],
-  [51.063, 3.725],
-  [51.065, 3.727],
-  [51.066, 3.73],
+// Dummyroute (polyline-coördinaten)
+const route = [
+  { lat: 51.06, lng: 3.72 },
+  { lat: 51.061, lng: 3.723 },
+  { lat: 51.063, lng: 3.725 },
+  { lat: 51.065, lng: 3.727 },
+  { lat: 51.066, lng: 3.73 },
 ];
 
-// Component die een kaart toont met:
-// - Blauwe route
-// - Start- en eindmarker
-// - Live positie van de gebruiker (witte cirkel met "me")
 const NavigationPage = () => {
+  // Locatie van de gebruiker
+  const [userLocation, setUserLocation] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+
+  // Google Maps laden via API key
+  const { isLoaded } = useLoadScript({
+    googleMapsApiKey: import.meta.env.key,
+    libraries: ["places"],
+  });
+
+  // Haal live locatie van de gebruiker op
+  useEffect(() => {
+    const watchId = navigator.geolocation.watchPosition(
+      (position) => {
+        setUserLocation({
+          lat: position.coords.latitude,
+          lng: position.coords.longitude,
+        });
+      },
+      (error) => console.error("Geolocatie fout:", error),
+      { enableHighAccuracy: true }
+    );
+
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
+
+  if (!isLoaded) return <div>Kaart wordt geladen...</div>;
+
   return (
     <div className="w-full h-screen z-0">
-      {/* MapContainer definieert het Leaflet-kaartgebied */}
-      <MapContainer center={center} zoom={15} className="w-full h-full z-0">
-        {/* Achtergrondlaag van de kaart via OpenStreetMap */}
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
+      <GoogleMap
+        mapContainerStyle={{ width: "100%", height: "100%" }}
+        center={userLocation ?? center}
+        zoom={15}
+        options={{
+          mapTypeControl: false,
+          fullscreenControl: false,
+          streetViewControl: false,
+        }}
+      >
+        {/* Fietslaag (BicyclingLayer) */}
+        <BicyclingLayer />
 
-        {/* Polyline tekent de route als een blauwe lijn op de kaart */}
+        {/* Teken de route als een blauwe lijn */}
         <Polyline
-          pathOptions={{ color: "blue", weight: 4 }}
-          positions={route}
+          path={route}
+          options={{ strokeColor: "blue", strokeWeight: 4 }}
         />
 
-        {/* Startpunt met label S */}
-        <StartMarker position={route[0]} />
+        {/* Marker: Startpunt met label "S" */}
+        <Marker position={route[0]} label="S" />
 
-        {/* Eindpunt met label E */}
-        <EndMarker position={route[route.length - 1]} />
+        {/* Marker: Eindpunt met label "E" */}
+        <Marker position={route[route.length - 1]} label="E" />
 
-        {/* Me - huidige locatie van de gebruiker */}
-        <UserLocationMarker />
-      </MapContainer>
+        {/* Marker: Huidige locatie van de gebruiker */}
+        {userLocation && (
+          <Marker
+            position={userLocation}
+            label="Me"
+            options={{
+              icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 6,
+                fillColor: "#4285F4",
+                fillOpacity: 1,
+                strokeWeight: 2,
+              },
+            }}
+          />
+        )}
+      </GoogleMap>
     </div>
   );
 };

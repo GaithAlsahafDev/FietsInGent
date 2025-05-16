@@ -2,7 +2,7 @@ import Footer from "../components/Footer";
 import { Outlet } from "react-router-dom";
 import Header from "../components/Header";
 import { useLocation } from "react-router-dom";
-import AuthPopup from "../components/AuthPopup"; // 👈 bunu ekledik
+import AuthPopup from "../components/AuthPopup";
 
 const routeTitles: { [key: string]: string } = {
   "/": "Fiets in Gent",
@@ -20,7 +20,7 @@ function RootLayout() {
       <Header title={currentTitle} />
       <Outlet />
       <Footer />
-      <AuthPopup /> {/* 👈 mutlaka burada */}
+      <AuthPopup />
     </div>
   );
 }
