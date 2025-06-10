@@ -1,119 +1,168 @@
-import {
-  GoogleMap,
-  Marker,
-  Polyline,
-  useLoadScript,
-  BicyclingLayer,
-} from "@react-google-maps/api";
-import React, { useEffect, useState } from "react";
-import { useRoutePolyline } from "../hooks/useRoutePolyline";
+import { useEffect } from "react";
 
-// Centrum van Gent als fallback (indien geolocatie niet beschikbaar is)
-const center = { lat: 51.06, lng: 3.72 };
+import { useRouteData } from "../hooks/useRouteData";
+import { useJourneyTracking } from "../hooks/useJourneyTracking";
+import { useJourneyActions } from "../hooks/useJourneyActions";
+import ExitConfirmationModal from "../components/navigationComponents/ExitConfirmationModal";
+import FeedbackModal from "../components/navigationComponents/FeedbackModal";
+import NavigationMap from "../components/navigationComponents/NavigationMap";
+import { StartNotification, WaypointNotification } from "../components/navigationComponents/NotificationComponents";
+import ProjectDetailsModal from "../components/navigationComponents/ProjectDetailsModal";
+import ProjectNearbyModal from "../components/navigationComponents/ProjectNearbyModal";
 
-// Hoofdcomponent voor navigatie
-const NavigationPage = () => {
-  // Huidige locatie van de gebruiker
-  const [userLocation, setUserLocation] = useState<{
-    lat: number;
-    lng: number;
-  } | null>(null);
+/**
+ * Hoofdpagina voor navigatie tijdens de fietsreis
+ * Combineert alle functionaliteit voor tracking, notificaties en user interactions
+ */
+export default function NavigationPage() {
+  // Route data en gebruikerspositie ophalen
+  const { routeDetails, userPosition, setUserPosition } = useRouteData();
+  
+  // Reis tracking functionaliteit (GPS monitoring, notificaties)
+  const {
+    startPointNotified,
+    showStartNotification,
+    nearbyProject,
+    countdown,
+    setVisitedProjects,
+    setNearbyProject,
+    showWaypointNotification,
+    currentWaypointNotification
+  } = useJourneyTracking(routeDetails, userPosition);
 
-  // Doellocatie (bijv. eerste POI op een geselecteerde route)
-  const [destination, setDestination] = useState<{
-    lat: number;
-    lng: number;
-  } | null>(null);
+  // Reis acties en modal management
+  const {
+    selectedProject,
+    setSelectedProject,
+    showFeedbackModal,
+    setShowFeedbackModal,
+    showExitConfirmation,
+    setShowExitConfirmation,
+    handleViewSite,
+    handleContinueJourney,
+    handleFinishJourney,
+    handleExitJourney,
+    confirmExitJourney,
+    submitTripData,
+    isLastProject
+  } = useJourneyActions(routeDetails, nearbyProject, setNearbyProject, setVisitedProjects);
 
-  // Laad de Google Maps API
-  const { isLoaded } = useLoadScript({
-    googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY,
-    libraries: ["places"],
-  });
-
-  // Haal de huidige locatie van de gebruiker op via Geolocation API
+  // Automatische countdown functionaliteit - sluit project modal na 30 seconden
   useEffect(() => {
-    const watchId = navigator.geolocation.watchPosition(
-      (position) => {
-        setUserLocation({
-          lat: position.coords.latitude,
-          lng: position.coords.longitude,
-        });
+    if (nearbyProject && countdown === 0) {
+      handleContinueJourney();
+    }
+  }, [nearbyProject, countdown, handleContinueJourney]);
 
-        // 🌍 EXTERNE API AANROEP (mock voorbeeld):
-        // Hier zou je normaal een externe API aanroepen om de POI’s van een route op te halen
-        // Bijvoorbeeld via fetch("https://jouw-api.com/route/123/pois")
-        // Het eerste POI-coördinaat wordt dan ingesteld als bestemming
-
-        // ❗ Mock-doel voor test — Vervang dit met echte API-data
-        setDestination({
-          lat: 51.054342, // voorbeeld POI locatie
-          lng: 3.717424,
-        });
-      },
-      (error) => console.error("Geolocatie fout:", error),
-      { enableHighAccuracy: true }
-    );
-
-    // Stop met volgen als component unmount
-    return () => navigator.geolocation.clearWatch(watchId);
-  }, []);
-
-  // Haal de fietsroute op tussen gebruiker en POI
-  const { polyline, coordinates } = useRoutePolyline(userLocation, destination);
-
-  // Toon laadscherm totdat de kaart geladen is
-  if (!isLoaded) return <div>Kaart wordt geladen...</div>;
+  // Laadscherm tonen als route data nog niet beschikbaar is
+  if (!routeDetails) return <div className="text-center mt-10">Loading route...</div>;
 
   return (
-    <div className="w-full h-screen z-0">
-      <GoogleMap
-        mapContainerStyle={{ width: "100%", height: "100%" }}
-        center={userLocation ?? center}
-        zoom={15}
-        options={{
-          mapTypeControl: false,
-          fullscreenControl: false,
-          streetViewControl: false,
-        }}
-      >
-        {/* 🛣️ Activeer fietsroutes (groene lijnen) op de kaart */}
-        <BicyclingLayer />
+    <div className="h-screen bg-white relative overflow-hidden">
+      {/* Header met route naam */}
+      <div className="absolute top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md shadow-sm">
+        <h1 className="text-xl font-bold py-4 text-center">{routeDetails.name}</h1>
+      </div>
 
-        {/* 🟦 Teken de route als blauwe lijn */}
-        {coordinates.length > 0 && (
-          <>
-            <Polyline
-              path={coordinates}
-              options={{ strokeColor: "blue", strokeWeight: 4 }}
-            />
-            {/* Marker voor startpunt van de route */}
-            <Marker position={coordinates[0]} label="S" />
+      {/* Hoofdkaart component */}
+      <div className="absolute top-16 bottom-12 left-0 right-0">
+        <NavigationMap
+          waypoints={routeDetails.waypoints}
+          projects={routeDetails.projects}
+          userPosition={userPosition}
+          setUserPosition={setUserPosition}
+          onProjectMarkerClick={setSelectedProject}
+          startReached={startPointNotified}
+        />
+      </div>
 
-            {/* Marker voor eindpunt van de route */}
-            <Marker position={coordinates[coordinates.length - 1]} label="E" />
-          </>
-        )}
+      {/* Exit Journey knop onderaan */}
+      <div className="absolute bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200">
+        <div className="px-3 py-1">
+          <button
+            onClick={handleExitJourney}
+            className="w-full px-3 py-1.5 bg-red-500 text-white rounded-md font-medium hover:bg-red-600 transition-colors duration-200 shadow-lg flex items-center justify-center gap-1 text-sm"
+          >
+            <span>🏠</span>
+            Exit Journey
+          </button>
+        </div>
+      </div>
 
-        {/* 📍 Marker voor de huidige locatie van de gebruiker */}
-        {userLocation && (
-          <Marker
-            position={userLocation}
-            label="Me"
-            options={{
-              icon: {
-                path: google.maps.SymbolPath.CIRCLE,
-                scale: 6,
-                fillColor: "#4285F4",
-                fillOpacity: 1,
-                strokeWeight: 2,
-              },
-            }}
-          />
-        )}
-      </GoogleMap>
+      {/* Modal voor project in de buurt */}
+      {nearbyProject && (
+        <ProjectNearbyModal
+          nearbyProject={nearbyProject}
+          countdown={countdown}
+          routeDetails={routeDetails}
+          onContinueJourney={handleContinueJourney}
+          onViewSite={handleViewSite}
+        />
+      )}
+
+      {/* Bevestigingsmodal voor verlaten reis */}
+      {showExitConfirmation && (
+        <ExitConfirmationModal
+          onConfirm={confirmExitJourney}
+          onCancel={() => setShowExitConfirmation(false)}
+        />
+      )}
+
+      {/* Feedback modal aan einde van reis */}
+      {showFeedbackModal && (
+        <FeedbackModal
+          onSubmit={(feedback) => {
+            setShowFeedbackModal(false);
+            submitTripData(feedback);
+          }}
+          onSkip={() => {
+            setShowFeedbackModal(false);
+            submitTripData('');
+          }}
+        />
+      )}
+
+      {/* Gedetailleerde project informatie modal */}
+      {selectedProject && (
+        <ProjectDetailsModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+          userPosition={userPosition}
+          isLastProject={isLastProject()}
+          onFinishJourney={() => {
+            setSelectedProject(null); // Modal eerst sluiten
+            handleFinishJourney();     // Daarna reis beëindigen
+          }}
+        />
+      )}
+
+      {/* Notificatie componenten */}
+      {/* Start notificatie wanneer reis begint */}
+      {showStartNotification && <StartNotification />}
+      {/* Waypoint notificatie bij bereiken van interessant punt */}
+      {showWaypointNotification && currentWaypointNotification && (
+        <WaypointNotification waypoint={currentWaypointNotification} />
+      )}
+
+      {/* CSS animaties voor modals en notificaties */}
+      <style>{`
+        @keyframes slide-down {
+          from { transform: translateY(-100%); opacity: 0; }
+          to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes scale-in {
+          from { transform: scale(0.9); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+        .animate-slide-down { animation: slide-down 0.5s ease-out; }
+        .animate-scale-in { animation: scale-in 0.3s ease-out; }
+        .line-clamp-2 {
+          display: -webkit-box;
+          -webkit-line-clamp: 2;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+      `}</style>
     </div>
   );
-};
-
-export default NavigationPage;
+}

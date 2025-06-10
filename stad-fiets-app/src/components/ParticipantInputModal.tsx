@@ -31,7 +31,7 @@ function ParticipantInputModal({
     }
 
     // Sla het aantal deelnemers op in localStorage
-    localStorage.setItem("Number of Participants", parsed.toString());
+    localStorage.setItem("NumberOfParticipants", parsed.toString());
 
     // Voer optionele bevestigingsactie uit
     onConfirm(parsed);
