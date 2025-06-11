@@ -56,7 +56,6 @@ const History: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <div className="flex justify-between items-center p-4">
-        <h2 className="text-lg font-bold text-[#0e141b]">History</h2>
         {isLoggedIn ? (
           <button
             onClick={logout}
