@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 // Definieer het type locatie-informatie
 interface LocatieData {
@@ -10,7 +10,7 @@ interface LocatieData {
 
 interface LocatieInfoProps {
   locatie: LocatieData;
-  onClose: () => void; 
+  onClose: () => void;
 }
 
 const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onClose }) => {

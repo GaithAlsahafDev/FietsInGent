@@ -1,0 +1,6 @@
+@CyclingThroughGhent.API_HostAddress = http://localhost:5263
+
+GET {{CyclingThroughGhent.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
