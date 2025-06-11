@@ -70,7 +70,7 @@ export function useRouteData() {
     if (!routeId) return;
 
     // API call naar backend voor route details
-    fetch(`https://localhost:7133/api/routes/${routeId}`)
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/routes/${routeId}`)
       .then((res) => res.json())
       .then((data: ApiRouteDetails) => setRouteDetails(data))
       .catch(console.error);

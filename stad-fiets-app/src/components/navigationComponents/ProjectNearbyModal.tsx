@@ -31,7 +31,7 @@ export default function ProjectNearbyModal({
         {/* Header met countdown timer */}
         <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 text-white">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-bold">📍 Project Nearby!</h2>
+            <h2 className="text-lg font-bold">Project Nearby!</h2>
             {/* Countdown display */}
             <div className="bg-white/20 rounded-full px-3 py-1">
               <span className="text-sm font-mono">{countdown}s</span>
@@ -71,13 +71,13 @@ export default function ProjectNearbyModal({
           <div className="space-y-2 mb-6">
             {/* Site type */}
             <div className="flex items-center">
-              <span className="text-gray-600 text-sm">🏛️ Site Type:</span>
+              <span className="text-gray-600 text-sm">Site Type:</span>
               <span className="ml-2 font-medium text-gray-900">{nearbyProject.siteType}</span>
             </div>
             
             {/* Toegangsprijs */}
             <div className="flex items-center">
-              <span className="text-gray-600 text-sm">💰 Entry Fee:</span>
+              <span className="text-gray-600 text-sm">Entry Fee:</span>
               <span className="ml-2 font-medium text-gray-900">
                 {nearbyProject.entryFee !== null ? `€${nearbyProject.entryFee}` : 'Free'}
               </span>
@@ -102,7 +102,7 @@ export default function ProjectNearbyModal({
                         : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                     }`}
                   >
-                    {isLastProject ? '🏁 Finish Journey' : 'Continue Journey'}
+                    {isLastProject ? 'Finish Journey' : 'Continue Journey'}
                   </button>
                   {/* Project bekijken knop */}
                   <button

@@ -79,11 +79,19 @@ export function useJourneyActions(
   // Bevestiging voor het verlaten van de reis
   const confirmExitJourney = () => {
     const userIdToKeep = localStorage.getItem('userId');
+    const currentUserToKeep = localStorage.getItem('currentUser');
+    const jwtToKeep = localStorage.getItem('jwt');
     localStorage.clear();
     if (userIdToKeep) {
       localStorage.setItem('userId', userIdToKeep);
     }
-    console.log('Journey exited. Local Storage cleared except userId.');
+    if (currentUserToKeep) {
+      localStorage.setItem('currentUser', currentUserToKeep);
+    }
+    if (jwtToKeep) {
+      localStorage.setItem('jwt', jwtToKeep);
+    }
+    console.log('Journey exited. Local Storage cleared except userId, currentUser, and jwt.');
     navigate('/');
   };
 
@@ -119,7 +127,7 @@ export function useJourneyActions(
       console.log('Sending trip data:', tripData);
 
       // API call naar backend
-      const response = await fetch('https://localhost:7133/api/CyclingTrip', {
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/CyclingTrip`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -130,11 +138,19 @@ export function useJourneyActions(
       // Succes: localStorage opschonen en naar history pagina
       if (response.ok) {
         const userIdToKeep = localStorage.getItem('userId');
+        const currentUserToKeep = localStorage.getItem('currentUser');
+        const jwtToKeep = localStorage.getItem('jwt');
         localStorage.clear();
         if (userIdToKeep) {
           localStorage.setItem('userId', userIdToKeep);
         }
-        console.log('Trip data saved successfully. Local Storage cleared except userId.');
+        if (currentUserToKeep) {
+          localStorage.setItem('currentUser', currentUserToKeep);
+        }
+        if (jwtToKeep) {
+          localStorage.setItem('jwt', jwtToKeep);
+        }
+        console.log('Trip data saved successfully. Local Storage cleared except userId, currentUser, and jwt.');
         navigate('/history');
       } else {
         throw new Error(`HTTP error! status: ${response.status}`);
