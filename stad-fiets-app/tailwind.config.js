@@ -9,9 +9,20 @@ export default {
           "50%": { backgroundPosition: "100% 50%" },
           "100%": { backgroundPosition: "0% 50%" },
         },
+        slideDown: {
+          "0%": {
+            transform: "translateY(-100%)",
+            opacity: "0",
+          },
+          "100%": {
+            transform: "translateY(0)",
+            opacity: "1",
+          },
+        },
       },
       animation: {
         gradient: "gradientMove 15s ease infinite",
+        "slide-down": "slideDown 0.5s ease-out forwards",
       },
     },
   },

@@ -14,6 +14,10 @@ import { AuthProvider } from "./context/AuthContext.tsx";
 
 const browserRouter = createBrowserRouter([
   {
+    path: "/navigation",
+    element: <NavigationPage />,
+  },
+  {
     element: <RootLayout />,
     children: [
       {
@@ -29,16 +33,13 @@ const browserRouter = createBrowserRouter([
         element: <UserPage />,
       },
       {
-        path: "/navigation",
-        element: <NavigationPage />,
-      },
-      {
         path: "/routes",
         element: <RoutesPage />,
       },
     ],
   },
 ]);
+
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

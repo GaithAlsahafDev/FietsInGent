@@ -1,116 +1,129 @@
-import { useState } from "react";
+// React hooks en componenten importeren
+import { useEffect, useState } from "react";
 import FilterBar from "../components/FilterBar";
 import RouteList from "../components/RouteList";
 import StartNavigationButton from "../components/StartNavigationButton";
 import MapView from "../components/MapView";
 
-// Nieuwe afstandsfilters in kilometers
+// Beschikbare filteropties voor de routes
 const filters = ["All", "0-5 km", "5-10 km", "10+ km"];
 
-// Dummydata van routes met afstand in kilometers en coördinaten voor op de kaart
-const dummyRoutes = [
-  {
-    id: 1,
-    title: "Groenpalen cycling route",
-    distanceKm: 6.8,
-    routeCoordinates: [
-      [51.067972, 3.732643],
-      [51.067894, 3.729473],
-      [51.06778, 3.728255],
-      [51.065268, 3.71921],
-      [51.059729, 3.711657],
-      [51.060764, 3.709501],
-    ] as [number, number][],
-  },
-  {
-    id: 2,
-    title: "Golden Gate Bridge route",
-    distanceKm: 15.2,
-    routeCoordinates: [
-      [51.056198, 3.73869],
-      [51.052239, 3.74047],
-      [51.047558, 3.745759],
-    ] as [number, number][],
-  },
-  {
-    id: 3,
-    title: "Groene Gordel Gent",
-    distanceKm: 2.5,
-    routeCoordinates: [
-      [51.062272, 3.717815],
-      [51.059379, 3.718685],
-    ] as [number, number][],
-  },
-];
+// Type die een locatie van een project beschrijft
+interface ProjectLocation {
+  projectId: number;       // Unieke ID van het project
+  name: string;            // Naam van het project
+  gpS_Latitude: number;    // GPS breedtegraad
+  gpS_Longitude: number;   // GPS lengtegraad
+};
 
+// Type die een waypoint op de route beschrijft
+interface Waypoint {
+  gpS_Latitude: number;    // GPS breedtegraad van het waypoint
+  gpS_Longitude: number;   // GPS lengtegraad van het waypoint
+  sequence: number;        // Volgorde in de route
+};
+
+// Type die een route beschrijft zoals ontvangen van de API
+interface ApiRoute {
+  routeId: number;         // Unieke ID van de route
+  name: string;            // Naam van de route
+  distance: number;        // Totale afstand in kilometers
+  duration: number;        // Geschatte tijdsduur in minuten
+  copyright: string;       // Informatie over auteursrechten (wordt momenteel niet gebruikt)
+  projects: ProjectLocation[]; // Projecten langs de route
+  waypoints: Waypoint[];        // Punten op de route
+};
+
+// Hoofdcomponent voor de startpagina van de app
 export default function HomePage() {
-  // Ondersteunt meerdere afstandsfilters (meerdere tegelijk mogelijk, behalve "All")
+  // Geselecteerde filters (bijv. "0-5 km")
   const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+
+  // Geselecteerde route ID (voor navigatie)
   const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
 
-  // Wanneer een filter geklikt wordt:
-  // - "All" selecteert alle routes en schakelt de andere uit
-  // - Als een andere filter gekozen wordt, wordt "All" gedeactiveerd
+  // Lijst van routes zoals opgehaald van de API
+  const [routes, setRoutes] = useState<ApiRoute[]>([]);
+
+  // Haalt de routes op van de API wanneer de component laadt
+  useEffect(() => {
+    const fetchRoutes = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/routes/homepage`);
+        const data = await response.json();
+        setRoutes(data);
+      } catch (error) {
+        console.error("Failed to fetch routes:", error);
+      }
+    };
+
+    fetchRoutes();
+  }, []);
+
+  // Beheert wat er gebeurt wanneer een filter wordt aangeklikt
+  // Beheert wat er gebeurt wanneer een filter wordt aangeklikt
   const handleFilterClick = (filter: string) => {
-    if (filter === "All") {
-      setSelectedFilters(["All"]);
-      setSelectedRouteId(null);
-    } else {
-      let newFilters = [...selectedFilters];
-      if (newFilters.includes("All")) {
-        newFilters = [];
-      }
-      if (newFilters.includes(filter)) {
-        newFilters = newFilters.filter((f) => f !== filter);
-      } else {
-        newFilters.push(filter);
-      }
-      setSelectedFilters(newFilters);
-      setSelectedRouteId(null);
-    }
+    setSelectedFilters([filter]); // altijd slechts één filter actief
+    setSelectedRouteId(null);
   };
 
-  // Als een route geselecteerd wordt, onthouden we die
+
+  // Wordt aangeroepen wanneer een route wordt aangeklikt
   const handleRouteClick = (id: number) => {
+    console.log("Route clicked:", id);
     setSelectedRouteId(id);
+    localStorage.setItem("SelectedRouteId", id.toString());
   };
 
-  // Routes en de startknop worden enkel getoond als er een filter is gekozen
+  // Alleen routes tonen wanneer er minstens één filter geselecteerd is
   const showRoutesAndButton = selectedFilters.length > 0;
 
-  // Filter de routes op basis van afstand (in kilometers)
+  // Toont gefilterde routes op basis van afstand
   const filteredRoutes =
     selectedFilters.includes("All") || selectedFilters.length === 0
-      ? dummyRoutes
-      : dummyRoutes.filter((route) => {
-          return selectedFilters.some((filter) => {
-            if (filter === "0-5 km") return route.distanceKm < 5;
-            if (filter === "5-10 km")
-              return route.distanceKm >= 5 && route.distanceKm < 10;
-            if (filter === "10+ km") return route.distanceKm > 10;
-            return false;
-          });
+      ? routes
+      : routes.filter((route) => {
+        return selectedFilters.some((filter) => {
+          if (filter === "0-5 km") return route.distance < 5;
+          if (filter === "5-10 km") return route.distance >= 5 && route.distance < 10;
+          if (filter === "10+ km") return route.distance > 10;
+          return false;
         });
+      });
 
-  // Zoek de geselecteerde route om door te geven aan de kaart
-  const selectedRoute = filteredRoutes.find((r) => r.id === selectedRouteId);
+  // De geselecteerde route op basis van ID
+  const selectedRoute =
+    selectedRouteId !== null
+      ? routes.find((r) => r.routeId === selectedRouteId)
+      : undefined;
 
+  // UI rendering
   return (
     <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start">
       <div className="w-full max-w-md flex-grow">
-        {/* Interactieve kaart van Gent met eventueel geselecteerde route */}
         <div className="mx-4 mb-4">
-          <MapView selectedRoute={selectedRoute} />
+          {/* Kaartweergave met geselecteerde routegegevens */}
+          <MapView
+            key={selectedRouteId ?? "no-selection"}
+            selectedRoute={
+              selectedRoute
+                ? {
+                  waypoints: selectedRoute.waypoints,
+                  projects: selectedRoute.projects,
+                }
+                : undefined
+            }
+          />
         </div>
 
-        {/* Afstandsfilters */}
+        {/* Filterbalk component */}
         <FilterBar
           filters={filters}
           selectedFilter={selectedFilters}
           onFilterClick={handleFilterClick}
         />
 
-        {/* Lijst van routes + knop om te starten (enkel tonen indien filter gekozen is) */}
+        {/* Lijst met routes en navigatieknop weergeven indien filters actief zijn */}
         {showRoutesAndButton && (
           <>
             <RouteList

@@ -1,78 +1,48 @@
-// Interface voor één enkele route
+// Interface die de structuur van een fietsroute beschrijft
 interface Route {
-  id: number;
-  title: string;
-  distanceKm: number;
+  routeId: number;     // Unieke ID van de route
+  name: string;        // Naam van de route
+  distance: number;    // Totale afstand in kilometers
+  duration: number;    // Geschatte duur in minuten
 }
 
-// Props voor de RouteList component
+// Interface die de props definieert voor de RouteList component
 interface RouteListProps {
-  routes: Route[];
-  selectedRouteId: number | null;
-  onRouteClick: (id: number) => void;
+  routes: Route[];                        // Lijst van beschikbare routes
+  selectedRouteId: number | null;        // ID van de momenteel geselecteerde route (of null als geen selectie)
+  onRouteClick: (id: number) => void;    // Callback-functie bij het klikken op een route
 }
 
+// Component die een lijst van routes toont waaruit de gebruiker kan kiezen
 function RouteList({ routes, selectedRouteId, onRouteClick }: RouteListProps) {
   return (
-    // Container met verticale ruimte tussen de routes
     <div className="space-y-3 mb-6 px-4">
-      {routes.map((route, index) => (
+      {routes.map((route) => (
         <div
-          key={route.id} // Unieke sleutel per route
-          onClick={() => onRouteClick(route.id)} // Roep klikfunctie aan met de ID van de route
-          className={`
-            flex items-center justify-between 
+          key={route.routeId}
+          onClick={() => onRouteClick(route.routeId)} // Wanneer de gebruiker op een route klikt
+          className={`flex items-center justify-between 
             p-4 rounded-lg border shadow-sm
             transition-colors duration-200 cursor-pointer
-            opacity-0 animate-fade-in
-            animation-delay-${index * 75}ms
             ${
-              selectedRouteId === route.id
-                ? // Als geselecteerd: blauwe achtergrond en rand
-                  "bg-blue-50 border-blue-400"
-                : // Anders: witte achtergrond en grijze rand
-                  "bg-white border-gray-200 hover:bg-gray-50"
+              selectedRouteId === route.routeId
+                ? "bg-blue-50 border-blue-400"   // Highlight geselecteerde route
+                : "bg-white border-gray-200 hover:bg-gray-50" // Standaard stijl
             }
           `}
         >
-          {/* Titel en afstand van de route */}
           <div>
-            <h3 className="font-semibold text-gray-800">{route.title}</h3>
-            <p className="text-sm text-gray-500">{route.distanceKm} km</p>
+            <h3 className="font-semibold text-gray-800">{route.name}</h3>
+            {/* Toont de afstand van de route */}
+            <p className="text-sm text-gray-500">Distance: {route.distance} km</p>
+            {/* Toont de geschatte duur van de route */}
+            <p className="text-sm text-gray-500">Duration: {route.duration} minutes</p>
           </div>
 
-          {/* Pijl naar rechts als visuele indicatie */}
+          {/* Pijl om aan te geven dat je op de route kunt klikken */}
           <span className="text-xl text-gray-400">&rarr;</span>
         </div>
       ))}
-
-      {/* Inline animatie styles (zonder Tailwind config aanpassing) */}
-      <style>{`
-        @keyframes fade-in {
-          0% {
-            opacity: 0;
-            transform: translateY(4px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .animate-fade-in {
-          animation: fade-in 0.3s ease-out forwards;
-        }
-
-        ${routes
-          .map(
-            (_, i) => `
-              .animation-delay-${i * 75}ms {
-                animation-delay: ${i * 75}ms;
-              }
-            `
-          )
-          .join("")}
-      `}</style>
     </div>
   );
 }
