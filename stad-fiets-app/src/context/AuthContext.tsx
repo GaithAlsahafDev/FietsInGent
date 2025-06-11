@@ -1,24 +1,24 @@
+
 import React, { createContext, useContext, useEffect, useState } from "react";
+import axios from "axios";
 
 interface User {
-  voornaam: string;
-  achternaam: string;
+  firstName: string;
+  name: string;
   email: string;
-  wachtwoord: string;
-  gsm: string;
-  woonplaats: string;
-  geboortedatum: string;
+  password: string;
+  phone: string;
+  residence: string;
+  birthDate: string;
 }
 
 interface AuthContextType {
   isLoggedIn: boolean;
   currentUser: User | null;
-  login: (
-    email: string,
-    wachtwoord: string
-  ) => { success: boolean; message?: string };
+  login: (email: string, wachtwoord: string) => Promise<{ success: boolean; message?: string }>;
   logout: () => void;
-  register: (newUser: User) => { success: boolean; message?: string };
+  register: (newUser: User) => Promise<{ success: boolean; message?: string }>;
+  refreshUser: () => void;
   showAuth: boolean;
   popupManuallyClosed: boolean;
   openAuthPopup: () => void;
@@ -27,25 +27,13 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
+export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [userDB, setUserDB] = useState<User[]>([
-    {
-      voornaam: "Pieter",
-      achternaam: "Peeters",
-      email: "pieter@gmail.com",
-      wachtwoord: "Wachtwoord123",
-      gsm: "0479123456",
-      woonplaats: "Gent",
-      geboortedatum: "1990-06-15",
-    },
-  ]);
-
   const [showAuth, setShowAuth] = useState(false);
   const [popupManuallyClosed, setPopupManuallyClosed] = useState(false);
+
+  const backendUrl = "https://localhost:7133/api/users";
 
   const openAuthPopup = () => {
     setPopupManuallyClosed(false);
@@ -57,48 +45,107 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     setShowAuth(false);
   };
 
-  useEffect(() => {
-    const opgeslagenGebruiker = localStorage.getItem("currentUser");
-    if (opgeslagenGebruiker) {
-      setCurrentUser(JSON.parse(opgeslagenGebruiker));
-      setIsLoggedIn(true);
-    }
-  }, []);
+  const fetchUserData = async (token: string, userId: string) => {
+    try {
+      const response = await axios.get(`${backendUrl}/${userId}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
 
-  const login = (email: string, wachtwoord: string) => {
-    const user = userDB.find(
-      (u) => u.email === email && u.wachtwoord === wachtwoord
-    );
-    if (user) {
-      setCurrentUser(user);
+      const userData = response.data;
+      setCurrentUser(userData);
+      localStorage.setItem("currentUser", JSON.stringify(userData));
       setIsLoggedIn(true);
-      localStorage.setItem("currentUser", JSON.stringify(user));
-      setShowAuth(false);
-      setPopupManuallyClosed(false);
-      return { success: true };
+    } catch (error) {
+      console.error("Fout bij ophalen user data:", error);
+      logout();
     }
-    return { success: false, message: "Ongeldige inloggegevens" };
   };
+
+  const login = async (email: string, wachtwoord: string) => {
+  try {
+    const response = await axios.post(
+      `${backendUrl}/login`,
+      { email, password: wachtwoord },
+      {
+        headers: {
+          "Content-Type": "application/json",
+           body: JSON.stringify({ email, password: wachtwoord }),
+        },
+        
+      }
+    );
+
+    const { token, user } = response.data;
+
+    localStorage.setItem("jwt", token);
+    localStorage.setItem("userId", user.id);
+
+    await fetchUserData(token, user.id);
+
+    setShowAuth(false);
+    setPopupManuallyClosed(false);
+
+    return { success: true };
+  } catch (error: any) {
+    return {
+      success: false,
+      message: error.response?.data?.message || "Login mislukt",
+    };
+  }
+};
+
+
+  const register = async (newUser: User) => {
+  try {
+    const response = await axios.post(
+      `${backendUrl}`,
+      newUser,
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    const { token, userId } = response.data;
+
+    localStorage.setItem("jwt", token);
+    localStorage.setItem("userId", userId);
+
+    await fetchUserData(token, userId);
+
+    setShowAuth(false);
+    setPopupManuallyClosed(false);
+
+    return { success: true };
+  } catch (error: any) {
+    return {
+      success: false,
+      message: error.response?.data?.message || "Registratie mislukt",
+    };
+  }
+};
+
 
   const logout = () => {
     setIsLoggedIn(false);
     setCurrentUser(null);
+    localStorage.removeItem("jwt");
     localStorage.removeItem("currentUser");
+    localStorage.removeItem("userId");
   };
 
-  const register = (newUser: User) => {
-    const bestaatAl = userDB.some((u) => u.email === newUser.email);
-    if (bestaatAl) {
-      return { success: false, message: "E-mailadres al in gebruik" };
+  const refreshUser = () => {
+    const token = localStorage.getItem("jwt");
+    const userId = localStorage.getItem("userId");
+    if (token && userId) {
+      fetchUserData(token, userId);
     }
-    setUserDB((prev) => [...prev, newUser]);
-    setCurrentUser(newUser);
-    setIsLoggedIn(true);
-    localStorage.setItem("currentUser", JSON.stringify(newUser));
-    setShowAuth(false);
-    setPopupManuallyClosed(false);
-    return { success: true };
   };
+
+  useEffect(() => {
+    refreshUser();
+  }, []);
 
   return (
     <AuthContext.Provider
@@ -108,6 +155,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
         login,
         logout,
         register,
+        refreshUser,
         showAuth,
         openAuthPopup,
         closeAuthPopup,
@@ -121,8 +169,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error("useAuth moet binnen AuthProvider gebruikt worden");
-  }
+  if (!context) throw new Error("useAuth moet binnen AuthProvider gebruikt worden");
   return context;
 };
