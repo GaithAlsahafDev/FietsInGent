@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import RouteCard, { RouteItem } from "../components/RouteCard";
 import RouteDetailPopup from "../components/RouteDetailPopup";
 import Loading from "../components/Loading";
+import { fetchUserHistory } from "../utils/UserHistory";
 
 const History: React.FC = () => {
   const { isLoggedIn, logout, openAuthPopup } = useAuth();
@@ -12,25 +13,36 @@ const History: React.FC = () => {
   const [selectedRoute, setSelectedRoute] = useState<RouteItem | null>(null);
 
   useEffect(() => {
-    if (!isLoggedIn) return;
+    const loadUserHistory = async () => {
+      if (!isLoggedIn) return;
 
-    setLoading(true);
-    setError("");
+      setLoading(true);
+      setError("");
 
-    fetch("https://localhost:7133/api/routes/user/1/history")
-      .then((response) => {
-        if (!response.ok) throw new Error("Kon niet ophalen van de routes");
-        return response.json();
-      })
-      .then((data: RouteItem[]) => {
-        setRoutes(data);
+      const token = localStorage.getItem("jwt");
+      const userId = localStorage.getItem("userId");
+
+      if (!token || !userId) {
+        setError("Je bent niet ingelogd");
         setLoading(false);
-      })
-      .catch((err) => {
-        console.error(err);
-        setError("Er ging iets mis bij het ophalen van je geschiedenis.");
+        return;
+      }
+
+      try {
+        const historyData = await fetchUserHistory(userId, token);
+        setRoutes(historyData);
+      } catch (err: any) {
+        console.error("Error fetching routes:", err);
+        setError(
+          err.message || "Er ging iets mis bij het ophalen van je geschiedenis."
+        );
+        setRoutes([]);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+
+    loadUserHistory();
   }, [isLoggedIn]);
 
   const handleShowDetails = (route: RouteItem) => {
@@ -44,7 +56,6 @@ const History: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       <div className="flex justify-between items-center p-4">
-        <h2 className="text-lg font-bold text-[#0e141b]">History</h2>
         {isLoggedIn ? (
           <button
             onClick={logout}

@@ -10,29 +10,29 @@ const filters = ["All", "0-5 km", "5-10 km", "10+ km"];
 
 // Type die een locatie van een project beschrijft
 interface ProjectLocation {
-  projectId: number;       // Unieke ID van het project
-  name: string;            // Naam van het project
-  gpS_Latitude: number;    // GPS breedtegraad
-  gpS_Longitude: number;   // GPS lengtegraad
-};
+  projectId: number; // Unieke ID van het project
+  name: string; // Naam van het project
+  gpS_Latitude: number; // GPS breedtegraad
+  gpS_Longitude: number; // GPS lengtegraad
+}
 
 // Type die een waypoint op de route beschrijft
 interface Waypoint {
-  gpS_Latitude: number;    // GPS breedtegraad van het waypoint
-  gpS_Longitude: number;   // GPS lengtegraad van het waypoint
-  sequence: number;        // Volgorde in de route
-};
+  gpS_Latitude: number; // GPS breedtegraad van het waypoint
+  gpS_Longitude: number; // GPS lengtegraad van het waypoint
+  sequence: number; // Volgorde in de route
+}
 
 // Type die een route beschrijft zoals ontvangen van de API
 interface ApiRoute {
-  routeId: number;         // Unieke ID van de route
-  name: string;            // Naam van de route
-  distance: number;        // Totale afstand in kilometers
-  duration: number;        // Geschatte tijdsduur in minuten
-  copyright: string;       // Informatie over auteursrechten (wordt momenteel niet gebruikt)
+  routeId: number; // Unieke ID van de route
+  name: string; // Naam van de route
+  distance: number; // Totale afstand in kilometers
+  duration: number; // Geschatte tijdsduur in minuten
+  copyright: string; // Informatie over auteursrechten (wordt momenteel niet gebruikt)
   projects: ProjectLocation[]; // Projecten langs de route
-  waypoints: Waypoint[];        // Punten op de route
-};
+  waypoints: Waypoint[]; // Punten op de route
+}
 
 // Hoofdcomponent voor de startpagina van de app
 export default function HomePage() {
@@ -49,8 +49,11 @@ export default function HomePage() {
   useEffect(() => {
     const fetchRoutes = async () => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/routes/homepage`);
+        const response = await fetch(
+          `${import.meta.env.VITE_API_BASE_URL}/api/routes/homepage`
+        );
         const data = await response.json();
+        console.log("Fetched routes:", data);
         setRoutes(data);
       } catch (error) {
         console.error("Failed to fetch routes:", error);
@@ -67,7 +70,6 @@ export default function HomePage() {
     setSelectedRouteId(null);
   };
 
-
   // Wordt aangeroepen wanneer een route wordt aangeklikt
   const handleRouteClick = (id: number) => {
     console.log("Route clicked:", id);
@@ -83,13 +85,14 @@ export default function HomePage() {
     selectedFilters.includes("All") || selectedFilters.length === 0
       ? routes
       : routes.filter((route) => {
-        return selectedFilters.some((filter) => {
-          if (filter === "0-5 km") return route.distance < 5;
-          if (filter === "5-10 km") return route.distance >= 5 && route.distance < 10;
-          if (filter === "10+ km") return route.distance > 10;
-          return false;
+          return selectedFilters.some((filter) => {
+            if (filter === "0-5 km") return route.distance < 5;
+            if (filter === "5-10 km")
+              return route.distance >= 5 && route.distance < 10;
+            if (filter === "10+ km") return route.distance > 10;
+            return false;
+          });
         });
-      });
 
   // De geselecteerde route op basis van ID
   const selectedRoute =
@@ -108,9 +111,9 @@ export default function HomePage() {
             selectedRoute={
               selectedRoute
                 ? {
-                  waypoints: selectedRoute.waypoints,
-                  projects: selectedRoute.projects,
-                }
+                    waypoints: selectedRoute.waypoints,
+                    projects: selectedRoute.projects,
+                  }
                 : undefined
             }
           />
