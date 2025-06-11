@@ -1,0 +1,248 @@
+{
+	"info": {
+		"_postman_id": "7a012e41-74d1-4332-9e01-d74ba402e865",
+		"name": "Projectwerk2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42122268"
+	},
+	"item": [
+		{
+			"name": "Project",
+			"item": [
+				{
+					"name": "project",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Groenevallei\",\r\n  \"gpsLatitude\": 51.05526145618975,\r\n  \"gpsLongitude\": 3.7045712911298185,\r\n  \"description\": \"Opwaardeirngprojct van de stationsbuurt en zijn ruime geving. Het project omvat het vernieuwen van het station, nieuwe tram en busstation, uitbreiding fiets en autostaanplaatsen, opwaradering van publiek ruimte en ontwikkeling van nieuwe woonprojceten binnen de stationskern. \",\r\n  \"siteType\": \"Stadsontwikkeling\",\r\n  \"entryFee\": 0,\r\n  \"accessibility\": \"Geen beperkingen\",\r\n  \"active\": true\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:7133/api/projects",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "projects",
+					"request": {
+						"method": "GET",
+						"header": []
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://localhost:7133/api/projects/",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"string\",\r\n  \"gpsLatitude\": 0,\r\n  \"gpsLongitude\": 0,\r\n  \"description\": \"string\",\r\n  \"siteType\": \"string\",\r\n  \"entryFee\": 0,\r\n  \"accessibility\": \"string\",\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:7133/api/projects/1",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "https://localhost:7133/api/projects/1",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects",
+								"1"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Route",
+			"item": [
+				{
+					"name": "Route",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"route 1\",\r\n  \"description\": \"testroute\",\r\n  \"waypoints\": [\r\n    {\r\n      \"gpsLatitude\": 51.067246273725736,\r\n      \"gpsLongitude\": 3.72699221324211,\r\n      \"sequence\": 1\r\n    }\r\n  ],\r\n  \"projects\": [\r\n    {\r\n      \"projectId\": 1\r\n    },\r\n{\r\n      \"projectId\": 2\r\n    }\r\n\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:7133/api/routes",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"routes"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "projects",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://localhost:7133/api/projects",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://localhost:7133/api/projects/1",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"route 1\",\r\n  \"description\": \"testroute\",\r\n  \"waypoints\": [\r\n    {\r\n      \"gpsLatitude\": 51.067246273725736,\r\n      \"gpsLongitude\": 3.72699221324211,\r\n      \"sequence\": 1\r\n    }\r\n  ],\r\n  \"projects\": [\r\n    {\r\n      \"projectId\": 1\r\n    },\r\n{\r\n      \"projectId\": 2\r\n    }\r\n\r\n  ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "https://localhost:7133/api/projects",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "https://localhost:7133/api/projects",
+							"protocol": "https",
+							"host": [
+								"localhost"
+							],
+							"port": "7133",
+							"path": [
+								"api",
+								"projects"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
