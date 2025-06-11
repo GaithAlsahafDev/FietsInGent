@@ -22,12 +22,24 @@ function FilterBar({ filters, selectedFilter, onFilterClick }: FilterBarProps) {
             transition-colors duration-200 shadow
             ${
               selectedFilter.includes(filter)
-                // Als deze filter in de geselecteerde lijst zit → blauwe knop met witte tekst
-                ? 'bg-blue-500 text-white'
-                // Anders → witte knop met grijze tekst
-                : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
+                ? // Als deze filter in de geselecteerde lijst zit → mavi knop met beyaz metin
+                  "bg-blue-500 text-white"
+                : // Anders → beyaz knop met gri metin
+                  "bg-white text-gray-700 border border-gray-200 hover:bg-gray-50"
             }
           `}
+          style={
+            selectedFilter.includes(filter)
+              ? {
+                  backgroundColor: "var(--color-button-primary-bg)",
+                  color: "var(--color-button-primary-text)",
+                }
+              : {
+                  backgroundColor: "var(--color-card-background)",
+                  color: "var(--color-text-secondary)",
+                  borderColor: "var(--color-text-secondary)",
+                }
+          }
         >
           {filter} {/* Toon de naam van de filter op de knop */}
         </button>

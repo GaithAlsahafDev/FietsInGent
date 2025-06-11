@@ -12,7 +12,13 @@ function Footer() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full bg-white border-t shadow-inner flex justify-around items-center h-16 z-50">
+    <nav
+      className="fixed bottom-0 left-0 w-full border-t shadow-inner flex justify-around items-center h-16 z-50"
+      style={{
+        backgroundColor: "var(--color-card-background)",
+        borderColor: "var(--color-text-secondary)",
+      }}
+    >
       {[
         { to: "/history", label: "History", icon: <IoTimeOutline /> },
         { to: "/", label: "Home", icon: <IoHomeOutline /> },
@@ -22,14 +28,23 @@ function Footer() {
         <Link
           key={to}
           to={to}
-          className={`flex flex-col items-center text-xs font-medium group transition-colors duration-200 ${
-            isActive(to) ? "text-blue-600" : "text-gray-700"
-          }`}
+          className="flex flex-col items-center text-xs font-medium group transition-colors duration-200"
+          style={{
+            color: isActive(to)
+              ? "var(--color-link-active)"
+              : "var(--color-text-secondary)",
+          }}
         >
           {/* Icoon in een cirkel met hover + active effect */}
           <div className="relative h-8 w-8 flex items-center justify-center mb-0.5">
-            {/* Achtergrondcirkel voor hover en active */}
-            <div className="absolute inset-0 rounded-full bg-blue-100 scale-0 group-hover:scale-100 group-active:scale-100 transition-transform duration-200 ease-out"></div>
+            {/* Achtergrondcirkel voor hover ve active */}
+            <div
+              className="absolute inset-0 rounded-full scale-0 group-hover:scale-100 group-active:scale-100 transition-transform duration-200 ease-out"
+              style={{
+                backgroundColor: "var(--color-link-active)",
+                opacity: 0.2,
+              }}
+            ></div>
             <div className="z-10 text-lg">{icon}</div>
           </div>
           {label}

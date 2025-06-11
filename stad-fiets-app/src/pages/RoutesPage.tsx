@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import LocatieInfo from "../components/LocatieInfo";
 import FilterBar from "../components/FilterBar";
 
-// defineer de locatie
+// Definieer de locatiegegevens
 interface LocatieData {
   id: string;
   naam: string;
@@ -11,7 +11,7 @@ interface LocatieData {
   beschrijving: string;
 }
 
-// defineer de route
+// Definieer de routegegevens
 interface RouteData {
   id: string;
   routenaam: string;
@@ -23,11 +23,11 @@ interface RouteData {
 }
 
 const RouteThema: React.FC = () => {
-  // filter
+  // Filteropties voor de routes
   const filterOptions = ["all", "0-5km", "5-10km", ">10km"];
   const [selectedFilters, setSelectedFilters] = useState<string[]>(["all"]);
 
-  // mock data
+  // Mock data voor routes
   const [routes] = useState<RouteData[]>([
     {
       id: "1",
@@ -89,14 +89,14 @@ const RouteThema: React.FC = () => {
     },
   ]);
 
-  // status beheren
+  // Beheer van de uitgevouwen route en locatie-info
   const [expandedRouteId, setExpandedRouteId] = useState<string | null>(null);
   const [showLocationInfo, setShowLocationInfo] = useState(false);
   const [currentLocation, setCurrentLocation] = useState<LocatieData | null>(
     null
   );
 
-  // route filteren
+  // Filter routes op basis van geselecteerde afstanden
   const filteredRoutes = useMemo(() => {
     return routes.filter((route) => {
       if (selectedFilters.includes("all")) return true;
@@ -114,7 +114,7 @@ const RouteThema: React.FC = () => {
     });
   }, [routes, selectedFilters]);
 
-  // klik op filter
+  // Handler voor het klikken op een filteroptie
   const handleFilterClick = (filter: string) => {
     if (filter === "all") {
       setSelectedFilters(["all"]);
@@ -131,12 +131,12 @@ const RouteThema: React.FC = () => {
     }
   };
 
-  // klik op route
+  // Handler voor het klikken op een route om deze uit te vouwen/in te klappen
   const handleRouteClick = (id: string) => {
     setExpandedRouteId(expandedRouteId === id ? null : id);
   };
 
-  // klik op locatie
+  // Handler voor het klikken op een locatie om details te tonen
   const handleLocationClick = (e: React.MouseEvent, locatie: LocatieData) => {
     e.stopPropagation();
     setCurrentLocation(locatie);
@@ -144,16 +144,27 @@ const RouteThema: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-start bg-slate-50">
-      <FilterBar
-        filters={filterOptions}
-        selectedFilter={selectedFilters}
-        onFilterClick={handleFilterClick}
-      />
+    <div
+      className="min-h-screen flex flex-col justify-start"
+      style={{
+        backgroundColor: "var(--color-background)",
+        color: "var(--color-text-primary)",
+      }}
+    >
+      <div>
+        <FilterBar
+          filters={filterOptions}
+          selectedFilter={selectedFilters}
+          onFilterClick={handleFilterClick}
+        />
+      </div>
 
       <div className="flex flex-col gap-4 px-4 pb-4">
         {filteredRoutes.length === 0 ? (
-          <div className="text-center py-4 text-gray-500">
+          <div
+            className="text-center py-4"
+            style={{ color: "var(--color-text-secondary)" }}
+          >
             Geen Routes gevonden.
           </div>
         ) : (
@@ -161,16 +172,23 @@ const RouteThema: React.FC = () => {
             <div
               key={route.id}
               onClick={() => handleRouteClick(route.id)}
-              className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
+              className={`rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
                 expandedRouteId === route.id ? "ring-2 ring-blue-500" : ""
               }`}
               aria-expanded={expandedRouteId === route.id}
+              style={{ backgroundColor: "var(--color-card-background)" }}
             >
               <div className="flex justify-between items-center">
-                <h3 className="text-lg font-bold text-[#0e141b]">
+                <h3
+                  className="text-lg font-bold"
+                  style={{ color: "var(--color-text-primary)" }}
+                >
                   {route.routenaam}
                 </h3>
-                <span className="text-gray-500 text-sm">
+                <span
+                  className="text-sm"
+                  style={{ color: "var(--color-text-secondary)" }}
+                >
                   {route.afstand}km. {route.duur}
                 </span>
               </div>
@@ -178,7 +196,10 @@ const RouteThema: React.FC = () => {
               {expandedRouteId === route.id && (
                 <div className="mt-3 space-y-3 text-sm">
                   <div>
-                    <div className="font-semibold text-gray-700 mb-1">
+                    <div
+                      className="font-semibold mb-1"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
                       Locatie
                     </div>
                     <div className="space-y-2">
@@ -186,8 +207,9 @@ const RouteThema: React.FC = () => {
                         <button
                           key={locatie.id}
                           onClick={(e) => handleLocationClick(e, locatie)}
-                          className="text-blue-600 hover:text-blue-800 hover:underline text-left w-full flex items-start"
+                          className="text-left w-full flex items-start"
                           aria-label={`Bekijk de detail van ${locatie.naam}`}
+                          style={{ color: "var(--color-text-primary)" }}
                         >
                           <span className="mr-2">📍</span>
                           <span>{locatie.naam}</span>
@@ -197,17 +219,15 @@ const RouteThema: React.FC = () => {
                   </div>
 
                   <div className="flex">
-                    <span className="font-semibold text-gray-700 w-20">
-                      Datum gemaakt
+                    <span
+                      className="font-semibold mr-1"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
+                      Omschrijving:
                     </span>
-                    <span className="text-gray-600">{route.datumGemaakt}</span>
-                  </div>
-
-                  <div>
-                    <div className="font-semibold text-gray-700 mb-1">
-                      Omschrijving
-                    </div>
-                    <p className="text-gray-600">{route.omschrijving}</p>
+                    <span style={{ color: "var(--color-text-secondary)" }}>
+                      {route.omschrijving}
+                    </span>
                   </div>
                 </div>
               )}

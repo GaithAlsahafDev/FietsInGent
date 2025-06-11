@@ -1,3 +1,128 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light Theme varsayılan renkler */
+:root {
+  --color-background: #f8fafc; /* slate-50 */
+  --color-text-primary: #0e141b; /* text-[#0e141b] */
+  --color-text-secondary: #4b5563; /* gray-600 */
+  --color-card-background: #ffffff; /* white */
+  --color-button-primary-bg: #2563eb; /* blue-600 */
+  --color-button-primary-text: #ffffff;
+  --color-button-primary-hover-bg: #1d4ed8; /* blue-700 */
+  --color-button-danger-bg: #dc2626; /* red-600 */
+  --color-button-danger-text: #ffffff;
+  --color-button-danger-hover-bg: #b91c1c; /* red-700 */
+  --color-error-text: #ef4444; /* red-500 */
+  --color-link-active: #2563eb; /* blue-600 */
+  --color-selected-card-background: #2563eb; /* blue-600 for light theme */
+  --color-selected-card-text: #ffffff; /* white for light theme */
+}
+
+/* Dark Theme renkler */
+.dark {
+  --color-background: #1a202c; /* Koyu arka plan */
+  --color-text-primary: #edf2f7; /* Açık metin */
+  --color-text-secondary: #a0aec0; /* Açık gri metin */
+  --color-card-background: #2d3748; /* Koyu kart arka planı */
+  --color-button-primary-bg: #63b3ed; /* Daha açık mavi */
+  --color-button-primary-text: #ffffff; /* Beyaz metin */
+  --color-button-primary-hover-bg: #4299e1;
+  --color-button-danger-bg: #fc8181; /* Daha açık kırmızı */
+  --color-button-danger-text: #ffffff; /* Beyaz metin */
+  --color-button-danger-hover-bg: #e53e3e;
+  --color-error-text: #f56565;
+  --color-link-active: #63b3ed; /* Daha açık mavi */
+  --color-selected-card-background: var(
+    --color-text-primary
+  ); /* Use primary text color as background for selected card */
+  --color-selected-card-text: var(
+    --color-background
+  ); /* Use background color as text for selected card */
+}
+
+/* Tüm projedeki ilgili yerleri bu değişkenleri kullanacak şekilde güncelleyin */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Örnek olarak History.tsx'teki bg-slate-50'yi güncelleyebiliriz */
+.bg-slate-50 {
+  background-color: var(--color-background);
+}
+.text-\[\#0e141b\] {
+  color: var(--color-text-primary);
+}
+.text-gray-700 {
+  color: var(--color-text-secondary);
+}
+.bg-white {
+  background-color: var(--color-card-background);
+}
+.bg-blue-600 {
+  background-color: var(--color-button-primary-bg);
+}
+.text-blue-600 {
+  color: var(--color-link-active);
+}
+.hover\:bg-blue-700:hover {
+  background-color: var(--color-button-primary-hover-bg);
+}
+.bg-red-600 {
+  background-color: var(--color-button-danger-bg);
+}
+.hover\:bg-red-700:hover {
+  background-color: var(--color-button-danger-hover-bg);
+}
+.text-red-500 {
+  color: var(--color-error-text);
+}
+/* Diğer ilgili Tailwind sınıflarını da benzer şekilde güncelleyin */
+
+/* Tema switch stilleri */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.dot {
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+input:checked + .block {
+  background-color: #48bb78; /* Yeşil ton */
+}
+
+input:checked + .block + .dot {
+  transform: translateX(100%);
+}
+
+/* Dark mode switch renkleri */
+.dark .dot {
+  background-color: var(--color-background); /* Dark modda beyaz dot */
+}
+
+.dark input:checked + .block {
+  background-color: #2f855a; /* Dark modda daha koyu yeşil */
+}
+
+.route-card-selected {
+  background-color: var(--color-selected-card-background);
+  border-color: var(--color-link-active);
+}
+
+.route-card-selected h3,
+.route-card-selected p,
+.route-card-selected span {
+  color: var(--color-selected-card-text);
+}

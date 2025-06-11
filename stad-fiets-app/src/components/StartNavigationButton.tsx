@@ -26,12 +26,15 @@ function StartNavigationButton({ enabled }: StartNavigationButtonProps) {
         className={`
           w-full py-3 rounded-full text-lg font-semibold 
           transition-colors duration-200 mb-4
-          ${
-            enabled
-              ? "bg-blue-500 text-white hover:bg-blue-600"
-              : "bg-gray-300 text-gray-500 cursor-not-allowed"
-          }
         `}
+        style={{
+          backgroundColor: enabled
+            ? "var(--color-button-primary-bg)"
+            : "var(--color-text-secondary)",
+          color: enabled
+            ? "var(--color-button-primary-text)"
+            : "var(--color-text-primary)",
+        }}
       >
         Start Navigation
       </button>

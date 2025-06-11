@@ -11,6 +11,7 @@ import RoutesPage from "./pages/RoutesPage.tsx";
 
 // AuthProvider import et
 import { AuthProvider } from "./context/AuthContext.tsx";
+import { ThemeProvider } from "./context/ThemeContext.tsx";
 
 const browserRouter = createBrowserRouter([
   {
@@ -40,12 +41,13 @@ const browserRouter = createBrowserRouter([
   },
 ]);
 
-
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     {/* Buraya AuthProvider ile sarmalama ekledik */}
     <AuthProvider>
-      <RouterProvider router={browserRouter} />
+      <ThemeProvider>
+        <RouterProvider router={browserRouter} />
+      </ThemeProvider>
     </AuthProvider>
   </StrictMode>
 );

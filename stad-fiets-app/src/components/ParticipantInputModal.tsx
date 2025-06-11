@@ -46,7 +46,7 @@ function ParticipantInputModal({
   return (
     // Overlay voor de modaal (donkere achtergrond)
     <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50">
-      <div className="bg-white rounded-lg shadow-lg p-6 w-80">
+      <div className="bg-gray-700 rounded-lg shadow-lg p-6 w-80 text-white">
         <h2 className="text-xl font-bold mb-4">Number of Participants</h2>
 
         {/* Invoerveld voor het aantal deelnemers */}
@@ -55,17 +55,17 @@ function ParticipantInputModal({
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           placeholder="For example, 3"
-          className="w-full border border-gray-300 rounded px-3 py-2 mb-2"
+          className="w-full border border-gray-500 rounded px-3 py-2 mb-2 bg-gray-800 text-white placeholder-gray-400"
         />
 
         {/* Foutmelding indien ongeldige invoer */}
-        {error && <p className="text-red-600 text-sm mb-2">{error}</p>}
+        {error && <p className="text-red-400 text-sm mb-2">{error}</p>}
 
         {/* Knoppen om te annuleren of te bevestigen */}
         <div className="flex justify-end gap-2">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-gray-200 rounded hover:bg-gray-300"
+            className="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-500"
           >
             Cancel
           </button>

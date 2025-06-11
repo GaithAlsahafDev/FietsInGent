@@ -37,7 +37,7 @@ interface ApiRoute {
 // Hoofdcomponent voor de startpagina van de app
 export default function HomePage() {
   // Geselecteerde filters (bijv. "0-5 km")
-  const [selectedFilters, setSelectedFilters] = useState<string[]>([]);
+  const [selectedFilters, setSelectedFilters] = useState<string[]>(["All"]);
 
   // Geselecteerde route ID (voor navigatie)
   const [selectedRouteId, setSelectedRouteId] = useState<number | null>(null);
@@ -63,7 +63,6 @@ export default function HomePage() {
     fetchRoutes();
   }, []);
 
-  // Beheert wat er gebeurt wanneer een filter wordt aangeklikt
   // Beheert wat er gebeurt wanneer een filter wordt aangeklikt
   const handleFilterClick = (filter: string) => {
     setSelectedFilters([filter]); // altijd slechts één filter actief
@@ -102,7 +101,13 @@ export default function HomePage() {
 
   // UI rendering
   return (
-    <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start">
+    <div
+      className="flex flex-col min-h-screen pb-20 items-center justify-start"
+      style={{
+        backgroundColor: "var(--color-background)",
+        color: "var(--color-text-primary)",
+      }}
+    >
       <div className="w-full max-w-md flex-grow">
         <div className="mx-4 mb-4">
           {/* Kaartweergave met geselecteerde routegegevens */}

@@ -1,4 +1,9 @@
-import { GoogleMap, Marker, Polyline, useLoadScript } from "@react-google-maps/api";
+import {
+  GoogleMap,
+  Marker,
+  Polyline,
+  useLoadScript,
+} from "@react-google-maps/api";
 import { useMemo, useRef, useEffect } from "react";
 import { Waypoint, Project } from "../../hooks/useRouteData";
 
@@ -8,14 +13,17 @@ import { Waypoint, Project } from "../../hooks/useRouteData";
 
 // Props voor de NavigationMap component
 interface Props {
-  userPosition: { lat: number; lng: number } | null;          // Huidige positie van de gebruiker
+  userPosition: { lat: number; lng: number } | null; // Huidige positie van de gebruiker
   setUserPosition: (val: { lat: number; lng: number }) => void; // Functie om gebruikerspositie bij te werken
-  waypoints: Waypoint[];                                      // Lijst van route punten
-  projects: Project[];                                        // Lijst van projecten langs de route
-  onProjectMarkerClick: (project: Project) => void;          // Functie bij klikken op projectmarker
-  startReached: boolean;                                      // Of de gebruiker het startpunt heeft bereikt
-  mapContainerStyle?: React.CSSProperties;                   // CSS styling voor de kaart container
+  waypoints: Waypoint[]; // Lijst van route punten
+  projects: Project[]; // Lijst van projecten langs de route
+  onProjectMarkerClick: (project: Project) => void; // Functie bij klikken op projectmarker
+  startReached: boolean; // Of de gebruiker het startpunt heeft bereikt
+  mapContainerStyle?: React.CSSProperties; // CSS styling voor de kaart container
 }
+
+const defaultLibraries: ("routes" | "places" | "drawing" | "visualization")[] =
+  ["routes"];
 
 const NavigationMap = ({
   userPosition,
@@ -29,13 +37,16 @@ const NavigationMap = ({
   // Google Maps API laden met routes bibliotheek
   const { isLoaded } = useLoadScript({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY!,
-    libraries: ["routes"],
+    libraries: defaultLibraries,
   });
 
   // Referenties voor het bijhouden van kaart objecten
-  const currentDirectionsRendererRef = useRef<google.maps.DirectionsRenderer | null>(null);
+  const currentDirectionsRendererRef =
+    useRef<google.maps.DirectionsRenderer | null>(null);
   const mapRef = useRef<google.maps.Map | null>(null);
-  const directionsServiceRef = useRef<google.maps.DirectionsService | null>(null);
+  const directionsServiceRef = useRef<google.maps.DirectionsService | null>(
+    null
+  );
 
   // Gesorteerde waypoints voor de route lijn
   const polylinePath = useMemo(() => {
@@ -77,7 +88,10 @@ const NavigationMap = ({
     // Route verzoek maken
     const request: google.maps.DirectionsRequest = {
       origin: userPosition,
-      destination: { lat: firstProject.gpsLatitude, lng: firstProject.gpsLongitude },
+      destination: {
+        lat: firstProject.gpsLatitude,
+        lng: firstProject.gpsLongitude,
+      },
       travelMode: google.maps.TravelMode.DRIVING,
     };
 
@@ -112,9 +126,9 @@ const NavigationMap = ({
   if (!isLoaded) return <div>Loading map...</div>;
 
   return (
-    <GoogleMap 
-      mapContainerStyle={mapContainerStyle} 
-      zoom={14} 
+    <GoogleMap
+      mapContainerStyle={mapContainerStyle}
+      zoom={14}
       center={userPosition ?? { lat: 51.05, lng: 3.72 }}
       onLoad={(map) => {
         mapRef.current = map;
@@ -122,7 +136,7 @@ const NavigationMap = ({
       options={{
         disableDefaultUI: true,
         zoomControl: true,
-        gestureHandling: 'greedy'
+        gestureHandling: "greedy",
       }}
     >
       {/* Blauwe lijn voor de hoofdroute */}
