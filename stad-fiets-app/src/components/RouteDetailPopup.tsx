@@ -84,18 +84,6 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
             </>
           )}
         </div>
-
-        {/* Knop om de route opnieuw te starten (alleen als details bestaan) */}
-        {route.details && (
-          <div className="mt-4">
-            <button
-              onClick={handleRestartClick}
-              className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
-            >
-              Opnieuw fietsen
-            </button>
-          </div>
-        )}
       </div>
 
       {/* CSS animatie voor binnenkomen (scale + fade) */}
