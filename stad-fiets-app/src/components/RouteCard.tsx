@@ -15,6 +15,7 @@ export interface RouteItem {
   distance: number;
   description: string;
   date: string;
+  time: string;
   details: RouteDetails;
 }
 
@@ -45,7 +46,7 @@ const RouteCard: React.FC<RouteCardProps> = ({ route, onShowDetails }) => {
         <div>
           <p className="font-medium text-base text-[#0e141b]">{route.name}</p>
           <p className="text-sm text-[#4e7397]">
-            {route.distance} · {getDaysAgo(route.date)}
+            {route.distance} km · {getDaysAgo(route.date)}
           </p>
         </div>
 

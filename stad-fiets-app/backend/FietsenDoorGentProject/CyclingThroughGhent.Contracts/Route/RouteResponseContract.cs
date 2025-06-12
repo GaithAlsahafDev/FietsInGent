@@ -66,7 +66,7 @@ namespace CyclingThroughGhent.Contracts.Routes
         public float Distance { get; set; }
         public string? Description { get; set; }
         public DateTime Date { get; set; }
-
+         public TimeSpan Time { get; set; }
         public RouteDetails Details { get; set; } = new();
     }
 

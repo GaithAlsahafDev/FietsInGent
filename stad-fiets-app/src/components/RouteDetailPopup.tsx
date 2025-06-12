@@ -23,7 +23,7 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
       <div className="bg-white rounded-md p-6 w-96 transform transition-all duration-300 scale-95 opacity-0 animate-popup-enter">
         {/* Titel en sluitknop */}
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-bold text-[#0e141b]">Route Details</h3>
+          <h3 className="text-lg font-bold text-[#0e141b]">{route.name}</h3>
           <button
             onClick={onClose}
             className="text-gray-600 hover:text-gray-800 text-2xl"
@@ -44,7 +44,11 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
           </p>
           <p>
             <span className="font-semibold">Datum: </span>
-            {new Date(route.date).toLocaleString()}
+            {new Date(route.date).toLocaleDateString("nl-BE")}
+          </p>
+          <p>
+            <span className="font-semibold">Tijd: </span>
+            {route.time}
           </p>
 
           {/* Extra details alleen tonen als beschikbaar */}
