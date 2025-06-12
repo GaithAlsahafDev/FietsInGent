@@ -20,8 +20,25 @@ dist-ssr
 *.suo
 *.ntvs*
 *.njsproj
-*.sln
+# Ignore user-specific solution files, but not the main .sln
+*.suo
 *.sw?
 
 **/AssemblyInfo.*
 **/*.AssemblyInfoInputs.cache
+
+# .NET build outputs en automatisch gegenereerde bestanden
+*/bin/
+*/obj/
+*/*.dll
+*/*.exe
+*/*.pdb
+
+# obj içindeki tüm AssemblyInfo ve cache/reference dosyaları
+*/obj/**/*.AssemblyInfo.*
+*/obj/**/*.sourcelink.json
+
+# Ignore environment variable files
+.env
+.env.*
+*/obj/**/*.sourcelink.json
