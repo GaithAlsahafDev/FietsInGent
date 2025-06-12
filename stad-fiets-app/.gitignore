@@ -28,8 +28,8 @@ dist-ssr
 **/*.AssemblyInfoInputs.cache
 
 # .NET build outputs en automatisch gegenereerde bestanden
-*/bin/
-*/obj/
+**/bin/
+**/obj/
 */*.dll
 */*.exe
 */*.pdb
