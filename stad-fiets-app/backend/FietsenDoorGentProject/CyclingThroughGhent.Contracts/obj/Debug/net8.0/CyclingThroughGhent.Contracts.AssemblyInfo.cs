@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CyclingThroughGhent.Contracts")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a4c0fd0e2bdaa868136862d5df5c798677190511")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+03189d3a8b7ac86add5a59ea167b911ae2b5511f")]
 [assembly: System.Reflection.AssemblyProductAttribute("CyclingThroughGhent.Contracts")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CyclingThroughGhent.Contracts")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

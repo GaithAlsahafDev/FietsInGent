@@ -178,28 +178,36 @@ namespace CyclingThroughGhent.Services
         }
 
         //talha history
-        public async Task<List<UserRouteHistoryResponseContract>> GetUserRouteHistory(int userId) {
-            var cyclingTrips = await context.CyclingTrips
-                .Include(ct => ct.Route)
-                    .ThenInclude(r => r.RouteProjects)
-                        .ThenInclude(rp => rp.Project)
-                .Where(ct => ct.UserId == userId)
-                .ToListAsync();
+        public async Task<List<UserRouteHistoryResponseContract>> GetUserRouteHistory(int userId)
+{
+    var cyclingTrips = await context.CyclingTrips
+        .Include(ct => ct.Route)
+            .ThenInclude(r => r.RouteProjects)
+                .ThenInclude(rp => rp.Project)
+        .Where(ct => ct.UserId == userId)
+        .ToListAsync();
 
-            return cyclingTrips.Select(ct => new UserRouteHistoryResponseContract {
-                RouteId = ct.Route.RouteId,
-                Name = ct.Route.Name,
-                Distance = ct.Route.Distance,
-                Description = ct.Route.Description,
-                Date = ct.Date,
-                Details = new RouteDetails {
-                    Locaties = ct.Route.RouteProjects.Select(rp => rp.Project.Name).ToList(),
-                    AantalPersonen = ct.NumberOfPeople,
-                    Duur = ct.Route.Duration,
-                    Toegankelijkheid = string.Join(", ", ct.Route.RouteProjects.Select(rp => rp.Project.Accessibility))
-                }
-            }).ToList();
+    return cyclingTrips.Select(ct => new UserRouteHistoryResponseContract
+    {
+        RouteId = ct.Route.RouteId,
+        Name = ct.Route.Name,
+        Distance = ct.Route.Distance,
+        Description = ct.Route.Description,
+        Date = ct.Date,            
+        Time = ct.Time.ToTimeSpan(),            
+        Details = new RouteDetails
+        {
+            Locaties = ct.Route.RouteProjects.Select(rp => rp.Project.Name).ToList(),
+            AantalPersonen = ct.NumberOfPeople,
+            Duur = ct.Route.Duration,
+            Toegankelijkheid = string.Join(
+                ", ",
+                ct.Route.RouteProjects.Select(rp => rp.Project.Accessibility)
+            )
         }
+    }).ToList();
+}
+
 
 
 
