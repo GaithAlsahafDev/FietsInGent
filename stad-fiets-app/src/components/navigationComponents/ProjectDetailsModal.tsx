@@ -114,7 +114,7 @@ const ProjectDetailsModal = ({
               onClick={onFinishJourney}
               className="px-8 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl hover:from-green-600 hover:to-green-700 transition-all shadow-lg font-semibold text-lg"
             >
-              🏁 Finish Journey
+              Finish Journey
             </button>
           ) : (
             /* Standaard sluit knop voor andere projecten */

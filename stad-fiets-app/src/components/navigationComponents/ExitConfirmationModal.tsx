@@ -17,7 +17,7 @@ export default function ExitConfirmationModal({ onConfirm, onCancel }: Props) {
         
         {/* Rode header met waarschuwing */}
         <div className="bg-gradient-to-r from-red-500 to-red-600 px-6 py-4 text-white">
-          <h2 className="text-xl font-bold">⚠️ Exit Journey</h2>
+          <h2 className="text-xl font-bold">Exit Journey</h2>
           <p className="text-red-100 text-sm mt-1">Are you sure you want to leave?</p>
         </div>
 
