@@ -16,7 +16,11 @@ const UserPage: React.FC = () => {
   } = useAuth();
 
   return (
-    <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start p-6">
+    <div className="flex flex-col min-h-screen pb-20 p-6 
+                  bg-gradient-to-b from-blue-50 to-white 
+                  dark:from-gray-800 dark:to-gray-900 
+                  text-gray-900 dark:text-gray-100 
+                  items-center justify-start">
       <div className="w-full max-w-md flex-grow">
         {/* <header className="bg-white shadow-sm p-4 mb-6 w-full rounded-lg flex flex-col items-center">
           <h1 className="text-2xl font-bold text-gray-800 text-center">Mijn Profiel</h1> 
@@ -36,7 +40,7 @@ const UserPage: React.FC = () => {
 
             {!showAuth && (
               <>
-                <p className="text-center text-gray-600 mt-4">
+                <p className="text-center text-gray-600 dark:text-gray-400 mt-4">
                   Je moet eerst inloggen om je profielpagina te kunnen bekijken.
                 </p>
                 <button
@@ -51,7 +55,7 @@ const UserPage: React.FC = () => {
         )}
 
         {isLoggedIn && currentUser && (
-          <div className="bg-white p-6 rounded-xl shadow-md space-y-4">
+          <div className="bg-white dark:bg-gray-700 p-6 rounded-xl shadow-md space-y-4">
             <p><strong>Voornaam:</strong> {currentUser.firstName}</p>
             <p><strong>Achternaam:</strong> {currentUser.name}</p>
             <p><strong>Email:</strong> {currentUser.email}</p>

@@ -24,23 +24,22 @@ function RouteList({ routes, selectedRouteId, onRouteClick }: RouteListProps) {
           className={`flex items-center justify-between 
             p-4 rounded-lg border shadow-sm
             transition-colors duration-200 cursor-pointer
-            ${
-              selectedRouteId === route.routeId
-                ? "bg-blue-50 border-blue-400"   // Highlight geselecteerde route
-                : "bg-white border-gray-200 hover:bg-gray-50" // Standaard stijl
+            ${selectedRouteId === route.routeId
+              ? "bg-blue-50 dark:bg-blue-900 border-blue-400 dark:border-blue-600"
+              : "bg-white dark:bg-gray-700 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600"
             }
           `}
         >
           <div>
-            <h3 className="font-semibold text-gray-800">{route.name}</h3>
+            <h3 className="font-semibold text-gray-800 dark:text-gray-100">{route.name}</h3>
             {/* Toont de afstand van de route */}
-            <p className="text-sm text-gray-500">Distance: {route.distance} km</p>
+            <p className="text-sm text-gray-500 dark:text-gray-300">Distance: {route.distance} km</p>
             {/* Toont de geschatte duur van de route */}
             <p className="text-sm text-gray-500">Duration: {route.duration} minutes</p>
           </div>
 
           {/* Pijl om aan te geven dat je op de route kunt klikken */}
-          <span className="text-xl text-gray-400">&rarr;</span>
+          <span className="text-xl text-gray-400 dark:text-gray-500">&rarr;</span>
         </div>
       ))}
     </div>

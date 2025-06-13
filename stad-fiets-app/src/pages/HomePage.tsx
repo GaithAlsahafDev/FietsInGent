@@ -102,7 +102,11 @@ export default function HomePage() {
 
   // UI rendering
   return (
-    <div className="flex flex-col min-h-screen pb-20 bg-gradient-to-b from-blue-50 to-white items-center justify-start">
+    <div className="flex flex-col min-h-screen pb-20 
+                  bg-gradient-to-b from-blue-50 to-white 
+                  dark:from-gray-800 dark:to-gray-900 
+                  text-gray-900 dark:text-gray-100 
+                  items-center justify-start">
       <div className="w-full max-w-md flex-grow">
         <div className="mx-4 mb-4">
           {/* Kaartweergave met geselecteerde routegegevens */}

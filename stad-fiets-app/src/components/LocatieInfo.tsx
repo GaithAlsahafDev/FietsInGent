@@ -15,14 +15,14 @@ interface LocatieInfoProps {
 
 const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onClose }) => {
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+    <div className="fixed inset-0 bg-black bg-opacity-50 dark:bg-black dark:bg-opacity-70 flex items-center justify-center z-50 p-4">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6">
         {/* titel en de button */}
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-gray-800">{locatie.naam}</h2>
+          <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{locatie.naam}</h2>
           <button
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700"
+            className="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -45,20 +45,20 @@ const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onClose }) => {
         <div className="space-y-4">
           {/* Toegangsprijs */}
           <div>
-            <h3 className="font-semibold text-gray-700">Toegangsprijs</h3>
-            <p className="text-gray-600">{locatie.toegangsprijs}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Toegangsprijs</h3>
+            <p className="text-gray-600 dark:text-gray-400">{locatie.toegangsprijs}</p>
           </div>
 
           {/* Toegankelijkheid */}
           <div>
-            <h3 className="font-semibold text-gray-700">Toegankelijkheid</h3>
-            <p className="text-gray-600">{locatie.toegankelijkheid}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Toegankelijkheid</h3>
+            <p className="text-gray-600 dark:text-gray-400">{locatie.toegankelijkheid}</p>
           </div>
 
           {/* Beschrijving */}
           <div>
-            <h3 className="font-semibold text-gray-700">Beschrijving</h3>
-            <p className="text-gray-600">{locatie.beschrijving}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Beschrijving</h3>
+            <p className="text-gray-600 dark:text-gray-400">{locatie.beschrijving}</p>
           </div>
         </div>
 
@@ -66,7 +66,7 @@ const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onClose }) => {
         <div className="mt-6 flex justify-end">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
+            className="px-4 py-2 bg-blue-600 text-white dark:bg-blue-500 dark:hover:bg-blue-600 rounded transition-colors"
           >
             Sluiten
           </button>

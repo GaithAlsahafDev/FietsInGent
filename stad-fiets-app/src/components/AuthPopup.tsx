@@ -87,15 +87,15 @@ const AuthPopup: React.FC<AuthPopupProps> = ({
 
       {showModal && (
         <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50">
-          <div className="bg-white rounded-2xl shadow-lg w-full max-w-md p-6 relative">
+          <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg w-full max-w-md p-6 relative">
             <button
               onClick={handleClose}
-              className="absolute top-3 right-3 text-gray-500 hover:text-red-500 text-xl font-bold"
+              className="absolute top-3 right-3 text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 text-xl font-bold"
             >
               &times;
             </button>
 
-            <h2 className="text-2xl font-bold text-center mb-4">
+            <h2 className="text-2xl font-bold text-center mb-4 text-gray-900 dark:text-gray-100">
               {isLogin ? 'Login' : 'Registreren'}
             </h2>
 
@@ -103,88 +103,88 @@ const AuthPopup: React.FC<AuthPopupProps> = ({
   {!isLogin && (
     <>
       <div className="flex flex-col">
-        <label htmlFor="firstName" className="text-sm font-medium text-gray-700">Voornaam</label>
+        <label htmlFor="firstName" className="text-sm font-medium text-gray-700 dark:text-gray-300">Voornaam</label>
         <input
-          className="input"
           type="text"
           id="firstName"
           name="firstName"
           onChange={handleInputChange}
           required
+          className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="name" className="text-sm font-medium text-gray-700">Achternaam</label>
+        <label htmlFor="name" className="text-sm font-medium text-gray-700 dark:text-gray-300">Achternaam</label>
         <input
-          className="input"
           type="text"
           id="name"
           name="name"
           onChange={handleInputChange}
           required
+          className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="phone" className="text-sm font-medium text-gray-700">phone nummer</label>
+        <label htmlFor="phone" className="text-sm font-medium text-gray-700 dark:text-gray-300">phone nummer</label>
         <input
-          className="input"
           type="tel"
           id="phone"
           name="phone"
           onChange={handleInputChange}
           required
+          className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="residence" className="text-sm font-medium text-gray-700">Residence</label>
+        <label htmlFor="residence" className="text-sm font-medium text-gray-700 dark:text-gray-300">Residence</label>
         <input
-          className="input"
           type="text"
           id="residence"
           name="residence"
           onChange={handleInputChange}
           required
+          className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
 
       <div className="flex flex-col">
-        <label htmlFor="birthDate" className="text-sm font-medium text-gray-700">Geboortedatum</label>
+        <label htmlFor="birthDate" className="text-sm font-medium text-gray-700 dark:text-gray-300">Geboortedatum</label>
         <input
-          className="input"
           type="date"
           id="birthDate"
           name="birthDate"
           onChange={handleInputChange}
           required
+          className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
       </div>
     </>
   )}
 
   <div className="flex flex-col">
-    <label htmlFor="email" className="text-sm font-medium text-gray-700">E-mailadres</label>
+    <label htmlFor="email" className="text-sm font-medium text-gray-700 dark:text-gray-300">E-mailadres</label>
     <input
-      className="input"
       type="email"
       id="email"
       name="email"
       onChange={handleInputChange}
       required
+      className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
     />
   </div>
 
   <div className="flex flex-col">
-    <label htmlFor="password" className="text-sm font-medium text-gray-700">Wachtwoord</label>
+    <label htmlFor="password" className="text-sm font-medium text-gray-700 dark:text-gray-300">Wachtwoord</label>
     <input
-      className="input"
       type="password"
       id="password"
       name="password"
       onChange={handleInputChange}
       required
+      className="bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-3 py-2 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
     />
   </div>
 

@@ -81,6 +81,7 @@ export function useJourneyActions(
     const userIdToKeep = localStorage.getItem('userId');
     const currentUserToKeep = localStorage.getItem('currentUser');
     const jwtToKeep = localStorage.getItem('jwt');
+    const themeToKeep = localStorage.getItem('theme');
     localStorage.clear();
     if (userIdToKeep) {
       localStorage.setItem('userId', userIdToKeep);
@@ -91,7 +92,10 @@ export function useJourneyActions(
     if (jwtToKeep) {
       localStorage.setItem('jwt', jwtToKeep);
     }
-    console.log('Journey exited. Local Storage cleared except userId, currentUser, and jwt.');
+    if (themeToKeep) {
+      localStorage.setItem('theme', themeToKeep);
+    }
+    console.log('Journey exited. Local Storage cleared except userId, currentUser, jwt, and theme.');
     navigate('/');
   };
 
@@ -140,6 +144,7 @@ export function useJourneyActions(
         const userIdToKeep = localStorage.getItem('userId');
         const currentUserToKeep = localStorage.getItem('currentUser');
         const jwtToKeep = localStorage.getItem('jwt');
+        const themeToKeep = localStorage.getItem('theme');
         localStorage.clear();
         if (userIdToKeep) {
           localStorage.setItem('userId', userIdToKeep);
@@ -150,7 +155,10 @@ export function useJourneyActions(
         if (jwtToKeep) {
           localStorage.setItem('jwt', jwtToKeep);
         }
-        console.log('Trip data saved successfully. Local Storage cleared except userId, currentUser, and jwt.');
+        if (themeToKeep) {
+          localStorage.setItem('theme', themeToKeep);
+        }
+        console.log('Trip data saved successfully. Local Storage cleared except userId, currentUser, jwt, and theme.');
         navigate('/history');
       } else {
         throw new Error(`HTTP error! status: ${response.status}`);

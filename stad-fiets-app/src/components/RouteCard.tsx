@@ -39,13 +39,13 @@ const RouteCard: React.FC<RouteCardProps> = ({ route, onShowDetails }) => {
 
   return (
     // Hoofdcontainer met animaties bij hover/touch
-    <div className="flex flex-col bg-white rounded-md p-3 shadow-sm transition active:scale-[0.99] cursor-default">
+    <div className="flex flex-col bg-white dark:bg-gray-800 rounded-md p-3 shadow-sm transition active:scale-[0.99] cursor-default">
       {/* Rij met titel links en info-knop rechts */}
       <div className="flex items-center justify-between">
         {/* Titel + afstand + datum */}
         <div>
-          <p className="font-medium text-base text-[#0e141b]">{route.name}</p>
-          <p className="text-sm text-[#4e7397]">
+          <p className="font-medium text-base text-[#0e141b] dark:text-gray-100">{route.name}</p>
+          <p className="text-sm text-[#4e7397] dark:text-gray-400">
             {route.distance} km · {getDaysAgo(route.date)}
           </p>
         </div>
@@ -53,8 +53,8 @@ const RouteCard: React.FC<RouteCardProps> = ({ route, onShowDetails }) => {
         {/* Info-knop met achtergrondanimatie (hover én active) */}
         <button
           onClick={handleInfoClick}
-          className="text-[#0e141b] bg-blue-50 rounded-full p-2 transition 
-                     hover:text-blue-600 hover:scale-105 active:scale-95"
+          className="text-[#0e141b] dark:text-gray-100 bg-blue-50 dark:bg-gray-700 rounded-full p-2 transition 
+                     hover:text-blue-600 dark:hover:text-blue-400 hover:scale-105 active:scale-95"
         >
           {/* ℹ️ SVG icoon */}
           <svg

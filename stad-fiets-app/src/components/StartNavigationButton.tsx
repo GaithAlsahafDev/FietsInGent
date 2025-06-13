@@ -26,10 +26,9 @@ function StartNavigationButton({ enabled }: StartNavigationButtonProps) {
         className={`
           w-full py-3 rounded-full text-lg font-semibold 
           transition-colors duration-200 mb-4
-          ${
-            enabled
-              ? "bg-blue-500 text-white hover:bg-blue-600"
-              : "bg-gray-300 text-gray-500 cursor-not-allowed"
+          ${enabled
+            ? "bg-blue-500 text-white hover:bg-blue-600 dark:bg-blue-500 dark:hover:bg-blue-600"
+            : "bg-gray-300 text-gray-500 dark:bg-gray-600 dark:text-gray-400 cursor-not-allowed"
           }
         `}
       >

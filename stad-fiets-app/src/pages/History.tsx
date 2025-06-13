@@ -54,7 +54,7 @@ const History: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50">
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-gray-800  text-gray-900 dark:text-gray-100">
       <div className="flex justify-between items-center p-4">
         {isLoggedIn ? (
           <button
@@ -75,7 +75,7 @@ const History: React.FC = () => {
 
       {!isLoggedIn ? (
         <div className="flex flex-col items-center justify-center flex-grow">
-          <p className="text-gray-700 text-center">
+          <p className="text-gray-700 dark:text-gray-400 text-center">
             Log eerst in om je geschiedenis te bekijken.
           </p>
         </div>

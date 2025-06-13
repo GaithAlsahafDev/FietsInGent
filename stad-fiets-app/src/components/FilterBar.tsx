@@ -22,10 +22,12 @@ function FilterBar({ filters, selectedFilter, onFilterClick }: FilterBarProps) {
             transition-colors duration-200 shadow
             ${
               selectedFilter.includes(filter)
-                // Als deze filter in de geselecteerde lijst zit → blauwe knop met witte tekst
-                ? 'bg-blue-500 text-white'
-                // Anders → witte knop met grijze tekst
-                : 'bg-white text-gray-700 border border-gray-200 hover:bg-gray-50'
+                // Geselecteerde filter: blauw met witte tekst
+                // Dark mode ondersteuning: behoud blauw met wit in dark
+                ? 'bg-blue-500 text-white dark:bg-blue-500 dark:text-white'
+                // Niet-geselecteerde filter: wit met grijs en border
+                // Dark mode ondersteuning: grijze achtergrond en lichtgrijze tekst
+                : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600'
             }
           `}
         >

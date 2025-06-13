@@ -55,13 +55,18 @@ export default function NavigationPage() {
   }, [nearbyProject, countdown, handleContinueJourney]);
 
   // Laadscherm tonen als route data nog niet beschikbaar is
-  if (!routeDetails) return <div className="text-center mt-10">Loading route...</div>;
+  if (!routeDetails) return <div className="text-center mt-10 text-gray-900 dark:text-gray-100">Loading route...</div>;
 
   return (
-    <div className="h-screen bg-white relative overflow-hidden">
+    <div className="h-screen relative overflow-hidden 
+                  bg-white dark:bg-gray-900 
+                  text-gray-900 dark:text-gray-100">
       {/* Header met route naam */}
-      <div className="absolute top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md shadow-sm">
-        <h1 className="text-xl font-bold py-4 text-center">{routeDetails.name}</h1>
+      <div className="absolute top-0 left-0 right-0 z-40
+                        bg-white/95 dark:bg-gray-800/95 backdrop-blur-md shadow-sm">
+        <h1 className="text-xl font-bold py-4 text-center text-gray-900 dark:text-gray-100">
+          {routeDetails.name}
+        </h1>
       </div>
 
       {/* Hoofdkaart component */}
@@ -77,11 +82,13 @@ export default function NavigationPage() {
       </div>
 
       {/* Exit Journey knop onderaan */}
-      <div className="absolute bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200">
+      <div className="absolute bottom-0 left-0 right-0 z-40
+                        bg-white/95 dark:bg-gray-800/95 backdrop-blur-md
+                        border-t border-gray-200 dark:border-gray-700">
         <div className="px-3 py-1">
           <button
             onClick={handleExitJourney}
-            className="w-full px-3 py-1.5 bg-red-500 text-white rounded-md font-medium hover:bg-red-600 transition-colors duration-200 shadow-lg flex items-center justify-center gap-1 text-sm"
+            className="w-full px-3 py-1.5 bg-red-500 dark:bg-red-600 text-white rounded-md font-medium hover:bg-red-600 dark:hover:bg-red-700 transition-colors duration-200 shadow-lg flex items-center justify-center gap-1 text-sm"
           >
             Exit Journey
           </button>

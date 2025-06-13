@@ -18,36 +18,36 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
 
   return (
     // Overlay op het hele scherm (achtergrond donker)
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-black bg-opacity-50 dark:bg-black dark:bg-opacity-70 flex items-center justify-center z-50">
       {/* Inhoud van de popup met animatie */}
-      <div className="bg-white rounded-md p-6 w-96 transform transition-all duration-300 scale-95 opacity-0 animate-popup-enter">
+      <div className="bg-white dark:bg-gray-800 rounded-md p-6 w-96 transform transition-all duration-300 scale-95 opacity-0 animate-popup-enter">
         {/* Titel en sluitknop */}
         <div className="flex justify-between items-center mb-4">
-          <h3 className="text-lg font-bold text-[#0e141b]">{route.name}</h3>
+          <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">{route.name}</h3>
           <button
             onClick={onClose}
-            className="text-gray-600 hover:text-gray-800 text-2xl"
+            className="text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 text-2xl"
           >
             &times;
           </button>
         </div>
 
         {/* Algemene route-informatie */}
-        <div className="space-y-2 text-sm text-[#0e141b]">
+        <div className="space-y-2 text-sm text-gray-900 dark:text-gray-100">
           <p>
-            <span className="font-semibold">Naam: </span>
+            <span className="font-semibold text-gray-800 dark:text-gray-300">Naam: </span>
             {route.name}
           </p>
           <p>
-            <span className="font-semibold">Afstand: </span>
+            <span className="font-semibold text-gray-800 dark:text-gray-300">Afstand: </span>
             {route.distance}
           </p>
           <p>
-            <span className="font-semibold">Datum: </span>
+            <span className="font-semibold text-gray-800 dark:text-gray-300">Datum: </span>
             {new Date(route.date).toLocaleDateString("nl-BE")}
           </p>
           <p>
-            <span className="font-semibold">Tijd: </span>
+            <span className="font-semibold text-gray-800 dark:text-gray-300">Tijd: </span>
             {route.time}
           </p>
 
@@ -56,8 +56,8 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
             <>
               {/* Lijst van locaties */}
               <div>
-                <span className="font-semibold">Locaties: </span>
-                <ul className="list-disc list-inside ml-2 mt-1 text-gray-700">
+                <span className="font-semibold text-gray-800 dark:text-gray-300">Locaties: </span>
+                <ul className="list-disc list-inside ml-2 mt-1 text-gray-700 dark:text-gray-300">
                   {route.details.locaties.map((loc, i) => (
                     <li key={i}>{loc}</li>
                   ))}
@@ -66,19 +66,19 @@ const RouteDetailPopup: React.FC<RouteDetailPopupProps> = ({
 
               {/* Aantal personen */}
               <p>
-                <span className="font-semibold">Aantal personen: </span>
+                <span className="font-semibold text-gray-800 dark:text-gray-300">Aantal personen: </span>
                 {route.details.aantalPersonen}
               </p>
 
               {/* Duur van de route */}
               <p>
-                <span className="font-semibold">Duur: </span>
+                <span className="font-semibold text-gray-800 dark:text-gray-300">Duur: </span>
                 {route.details.duur} minuten
               </p>
 
               {/* Toegankelijkheidsinformatie */}
               <p>
-                <span className="font-semibold">Toegankelijkheid: </span>
+                <span className="font-semibold text-gray-800 dark:text-gray-300">Toegankelijkheid: </span>
                 {route.details.toegankelijkheid}
               </p>
             </>

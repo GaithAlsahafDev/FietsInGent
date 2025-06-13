@@ -6,7 +6,7 @@ const Loading: React.FC = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh]">
       <svg
-        className="animate-spin h-10 w-10 text-blue-600 mb-4"
+        className="animate-spin h-10 w-10 text-blue-600 dark:text-blue-400 mb-4"
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
@@ -26,7 +26,7 @@ const Loading: React.FC = () => {
         ></path>
       </svg>
 
-      <div className="flex space-x-1 text-lg text-red-600 font-semibold">
+      <div className="flex space-x-1 text-lg text-red-600 dark:text-red-400 font-semibold">
         {text.split("").map((char, index) => (
           <span
             key={index}

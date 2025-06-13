@@ -1,5 +1,5 @@
+import { useState, useEffect, useMemo, useRef } from "react";
 import { GoogleMap, Marker, Polyline, useLoadScript } from "@react-google-maps/api";
-import { useMemo, useRef, useEffect } from "react";
 import { Waypoint, Project } from "../../hooks/useRouteData";
 
 /**
@@ -17,6 +17,19 @@ interface Props {
   mapContainerStyle?: React.CSSProperties;                   // CSS styling voor de kaart container
 }
 
+// Donkere stijl voor Google Maps (Night mode)
+const darkMapStyle: google.maps.MapTypeStyle[] = [
+  { elementType: "geometry", stylers: [{ color: "#202c3e" }] },
+  { elementType: "labels.text.fill", stylers: [{ color: "#746855" }] },
+  { elementType: "labels.text.stroke", stylers: [{ color: "#202c3e" }] },
+  { featureType: "water", elementType: "geometry", stylers: [{ color: "#17263c" }] },
+  { featureType: "water", elementType: "labels.text.fill", stylers: [{ color: "#515c6d" }] },
+  { featureType: "poi.park", elementType: "geometry", stylers: [{ color: "#263c3f" }] },
+  { featureType: "road", elementType: "geometry", stylers: [{ color: "#38414e" }] },
+  { featureType: "road.highway", elementType: "geometry", stylers: [{ color: "#746855" }] },
+  { featureType: "transit", elementType: "geometry", stylers: [{ color: "#2f3948" }] },
+];
+
 const NavigationMap = ({
   userPosition,
   setUserPosition,
@@ -31,6 +44,18 @@ const NavigationMap = ({
     googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY!,
     libraries: ["routes"],
   });
+
+  // Detecteer donker thema
+  const [isDark, setIsDark] = useState(
+    document.documentElement.classList.contains("dark")
+  );
+  useEffect(() => {
+    const handler = () => setIsDark(
+      document.documentElement.classList.contains("dark")
+    );
+    window.addEventListener("themeChange", handler);
+    return () => window.removeEventListener("themeChange", handler);
+  }, []);
 
   // Referenties voor het bijhouden van kaart objecten
   const currentDirectionsRendererRef = useRef<google.maps.DirectionsRenderer | null>(null);
@@ -83,7 +108,7 @@ const NavigationMap = ({
 
     // Route ophalen van Google Maps
     directionsServiceRef.current.route(request, (result, status) => {
-      if (status === google.maps.DirectionsStatus.OK && result) {
+      if (status === "OK" && result) {
         // Nieuwe route renderer maken
         const directionsRenderer = new google.maps.DirectionsRenderer({
           suppressMarkers: true, // Standaard markers verbergen
@@ -94,7 +119,7 @@ const NavigationMap = ({
           },
         });
 
-        directionsRenderer.setMap(mapRef.current);
+        directionsRenderer.setMap(mapRef.current!);
         directionsRenderer.setDirections(result);
         currentDirectionsRendererRef.current = directionsRenderer;
       }
@@ -109,12 +134,18 @@ const NavigationMap = ({
   }, [userPosition, firstProject, startReached, isLoaded]);
 
   // Laadscherm tonen als kaart nog niet geladen is
-  if (!isLoaded) return <div>Loading map...</div>;
+  if (!isLoaded) {
+    return (
+      <div className="flex items-center justify-center min-h-screen bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+        Loading map...
+      </div>
+    );
+  }
 
   return (
-    <GoogleMap 
-      mapContainerStyle={mapContainerStyle} 
-      zoom={14} 
+    <GoogleMap
+      mapContainerStyle={mapContainerStyle}
+      zoom={14}
       center={userPosition ?? { lat: 51.05, lng: 3.72 }}
       onLoad={(map) => {
         mapRef.current = map;
@@ -122,7 +153,8 @@ const NavigationMap = ({
       options={{
         disableDefaultUI: true,
         zoomControl: true,
-        gestureHandling: 'greedy'
+        gestureHandling: 'greedy',
+        styles: isDark ? darkMapStyle : undefined,
       }}
     >
       {/* Blauwe lijn voor de hoofdroute */}

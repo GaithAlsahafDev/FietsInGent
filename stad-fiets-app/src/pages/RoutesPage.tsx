@@ -144,7 +144,9 @@ const RouteThema: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-start bg-slate-50">
+    <div className="min-h-screen flex flex-col justify-start 
+                  bg-slate-50 dark:bg-gray-800 
+                  text-gray-900 dark:text-gray-100">
       <FilterBar
         filters={filterOptions}
         selectedFilter={selectedFilters}
@@ -161,7 +163,7 @@ const RouteThema: React.FC = () => {
             <div
               key={route.id}
               onClick={() => handleRouteClick(route.id)}
-              className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
+              className={`bg-white dark:bg-gray-700 rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
                 expandedRouteId === route.id ? "ring-2 ring-blue-500" : ""
               }`}
               aria-expanded={expandedRouteId === route.id}

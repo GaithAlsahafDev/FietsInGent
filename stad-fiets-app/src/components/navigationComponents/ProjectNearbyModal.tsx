@@ -24,17 +24,17 @@ export default function ProjectNearbyModal({
 }: Props) {
   return (
     // Donkere overlay met blur effect
-    <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 bg-black/50 dark:bg-black dark:bg-opacity-70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
       {/* Modal container met animatie */}
-      <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full mx-4 overflow-hidden animate-scale-in">
+      <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl max-w-sm w-full mx-4 overflow-hidden animate-scale-in">
         
         {/* Header met countdown timer */}
         <div className="bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 text-white">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold">Project Nearby!</h2>
             {/* Countdown display */}
-            <div className="bg-white/20 rounded-full px-3 py-1">
-              <span className="text-sm font-mono">{countdown}s</span>
+            <div className="bg-white/20 dark:bg-gray-700/20 rounded-full px-3 py-1">
+              <span className="text-sm font-mono text-gray-900 dark:text-gray-100">{countdown}s</span>
             </div>
           </div>
         </div>
@@ -43,7 +43,7 @@ export default function ProjectNearbyModal({
         <div className="p-6">
           {/* Badge met project positie in route */}
           <div className="text-center mb-4">
-            <span className="inline-block bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded-full">
+            <span className="inline-block bg-blue-100 dark:bg-gray-700 text-blue-800 dark:text-gray-100 text-sm font-semibold px-3 py-1 rounded-full">
               {(() => {
                 // Projecten sorteren en positie bepalen
                 const sortedProjects = [...routeDetails.projects].sort((a, b) => a.sequence - b.sequence);
@@ -65,20 +65,20 @@ export default function ProjectNearbyModal({
           </div>
 
           {/* Project naam */}
-          <h3 className="text-xl font-bold text-gray-900 mb-3">{nearbyProject.name}</h3>
+          <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-3">{nearbyProject.name}</h3>
           
           {/* Project details */}
           <div className="space-y-2 mb-6">
             {/* Site type */}
             <div className="flex items-center">
-              <span className="text-gray-600 text-sm">Site Type:</span>
-              <span className="ml-2 font-medium text-gray-900">{nearbyProject.siteType}</span>
+              <span className="text-gray-600 dark:text-gray-300 text-sm">Site Type:</span>
+              <span className="ml-2 font-medium text-gray-900 dark:text-gray-100">{nearbyProject.siteType}</span>
             </div>
             
             {/* Toegangsprijs */}
             <div className="flex items-center">
-              <span className="text-gray-600 text-sm">Entry Fee:</span>
-              <span className="ml-2 font-medium text-gray-900">
+              <span className="text-gray-600 dark:text-gray-300 text-sm">Entry Fee:</span>
+              <span className="ml-2 font-medium text-gray-900 dark:text-gray-100">
                 {nearbyProject.entryFee !== null ? `€${nearbyProject.entryFee}` : 'Free'}
               </span>
             </div>
@@ -99,7 +99,7 @@ export default function ProjectNearbyModal({
                     className={`flex-1 px-4 py-3 rounded-xl font-medium transition-colors duration-200 ${
                       isLastProject 
                         ? 'bg-gradient-to-r from-green-500 to-green-600 text-white hover:from-green-600 hover:to-green-700 shadow-lg' 
-                        : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                        : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600'
                     }`}
                   >
                     {isLastProject ? 'Finish Journey' : 'Continue Journey'}
@@ -107,7 +107,7 @@ export default function ProjectNearbyModal({
                   {/* Project bekijken knop */}
                   <button
                     onClick={onViewSite}
-                    className="flex-1 px-4 py-3 bg-blue-500 text-white rounded-xl font-medium hover:bg-blue-600 transition-colors duration-200 shadow-lg"
+                    className="flex-1 px-4 py-3 bg-blue-500 dark:bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-600 dark:hover:bg-blue-700 transition-colors duration-200 shadow-lg"
                   >
                     Take a Look
                   </button>
@@ -118,9 +118,9 @@ export default function ProjectNearbyModal({
         </div>
 
         {/* Voortgangsbalk voor countdown */}
-        <div className="h-1 bg-gray-200">
+        <div className="h-1 bg-gray-200 dark:bg-gray-700">
           <div 
-            className="h-full bg-blue-500 transition-all duration-1000 ease-linear"
+            className="h-full bg-blue-500 dark:bg-blue-400 transition-all duration-1000 ease-linear"
             style={{ width: `${(countdown / 30) * 100}%` }}
           />
         </div>

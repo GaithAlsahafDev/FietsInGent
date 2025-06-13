@@ -16,9 +16,11 @@ function RootLayout() {
   const currentTitle = routeTitles[location.pathname] || "App";
 
   return (
-    <div>
+    <div className="min-h-screen flex flex-col bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100">
       <Header title={currentTitle} />
-      <Outlet />
+      <main className="flex-1 p-4">
+        <Outlet />
+      </main>
       <Footer />
       <AuthPopup />
     </div>
