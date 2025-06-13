@@ -43,8 +43,8 @@ function Footer() {
   // Definities van alle items in de footer
   const items = [
     { to: '/history', label: 'History', icon: <IoTimeOutline /> },
-    { to: '/',        label: 'Home',    icon: <IoHomeOutline /> },
     { to: '/routes',  label: 'Routes',  icon: <IoMapOutline /> },
+    { to: '/',        label: 'Home',    icon: <IoHomeOutline /> },
     { to: '/user',    label: 'User',    icon: <IoPersonOutline /> },
     // Thema-knop (geen navigatie-link, to = null)
     { to: null,       label: modeLabels[mode], icon: <ModeSwitcher /> },
