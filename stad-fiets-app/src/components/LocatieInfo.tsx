@@ -20,10 +20,10 @@ interface LocatieInfoProps {
 const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onSluiten }) => {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+      <div className="bg-white dark:bg-gray-800 rounded-lg shadow-xl max-w-md w-full p-6">
         {/* Titel en sluitknop */}
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold text-gray-800">{locatie.naam}</h2>
+          <h2 className="text-xl font-bold text-gray-800 dark:text-white">{locatie.naam}</h2>
           <button
             onClick={onSluiten}
             className="text-gray-500 hover:text-gray-700"
@@ -50,22 +50,22 @@ const LocatieInfo: React.FC<LocatieInfoProps> = ({ locatie, onSluiten }) => {
         <div className="space-y-4">
           {/* Toegangsprijs sectie */}
           <div>
-            <h3 className="font-semibold text-gray-700">Toegangsprijs</h3>
-            <p className="text-gray-600">
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Toegangsprijs</h3>
+            <p className="text-gray-600 dark:text-gray-400">
               {locatie.toegangsprijs || "Gratis toegang"}
             </p>
           </div>
 
           {/* Toegankelijkheid sectie */}
           <div>
-            <h3 className="font-semibold text-gray-700">Toegankelijkheid</h3>
-            <p className="text-gray-600">{locatie.toegankelijkheid}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Toegankelijkheid</h3>
+            <p className="text-gray-600 dark:text-gray-400">{locatie.toegankelijkheid}</p>
           </div>
 
           {/* Beschrijving sectie */}
           <div>
-            <h3 className="font-semibold text-gray-700">Beschrijving</h3>
-            <p className="text-gray-600">{locatie.beschrijving}</p>
+            <h3 className="font-semibold text-gray-700 dark:text-gray-300">Beschrijving</h3>
+            <p className="text-gray-600 dark:text-gray-400">{locatie.beschrijving}</p>
           </div>
         </div>
 

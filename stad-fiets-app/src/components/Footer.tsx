@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation } from "react-router-dom";
 import { IoTimeOutline, IoHomeOutline, IoMapOutline, IoPersonOutline } from "react-icons/io5";
 import ModeSwitcher from "./ModeSwitcher";

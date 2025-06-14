@@ -25,7 +25,21 @@ export default {
         gradient: "gradientMove 15s ease infinite",
         "slide-down": "slideDown 0.5s ease-out forwards",
       },
+      scrollbarWidth: {
+        none: 'none',
+      },
     },
   },
-  plugins: [],
+  plugins: [
+    function ({ addUtilities }) {
+      addUtilities({
+        '.scrollbar-none': {
+          'scrollbar-width': 'none',
+          '&::-webkit-scrollbar': {
+            display: 'none',
+          },
+        },
+      });
+    },
+  ],
 };

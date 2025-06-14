@@ -85,14 +85,14 @@ export default function HomePage() {
     selectedFilters.includes("All") || selectedFilters.length === 0
       ? routes
       : routes.filter((route) => {
-          return selectedFilters.some((filter) => {
-            if (filter === "0-5 km") return route.distance < 5;
-            if (filter === "5-10 km")
-              return route.distance >= 5 && route.distance < 10;
-            if (filter === "10+ km") return route.distance > 10;
-            return false;
-          });
+        return selectedFilters.some((filter) => {
+          if (filter === "0-5 km") return route.distance < 5;
+          if (filter === "5-10 km")
+            return route.distance >= 5 && route.distance < 10;
+          if (filter === "10+ km") return route.distance > 10;
+          return false;
         });
+      });
 
   // De geselecteerde route op basis van ID
   const selectedRoute =
@@ -102,12 +102,12 @@ export default function HomePage() {
 
   // UI rendering
   return (
-    <div className="flex flex-col min-h-screen pb-20 
-                  bg-gradient-to-b from-blue-50 to-white 
-                  dark:from-gray-800 dark:to-gray-900 
-                  text-gray-900 dark:text-gray-100 
-                  items-center justify-start">
-      <div className="w-full max-w-md flex-grow">
+    <div className="flex flex-col 
+              bg-gradient-to-b from-blue-50 to-white 
+              dark:from-gray-800 dark:to-gray-900 
+              text-gray-900 dark:text-gray-100 
+              items-center justify-start">
+      <div className="w-full max-w-md flex-grow pb-16">
         <div className="mx-4 mb-4">
           {/* Kaartweergave met geselecteerde routegegevens */}
           <MapView
@@ -115,9 +115,9 @@ export default function HomePage() {
             selectedRoute={
               selectedRoute
                 ? {
-                    waypoints: selectedRoute.waypoints,
-                    projects: selectedRoute.projects,
-                  }
+                  waypoints: selectedRoute.waypoints,
+                  projects: selectedRoute.projects,
+                }
                 : undefined
             }
           />

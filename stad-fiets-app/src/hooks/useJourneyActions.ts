@@ -13,7 +13,7 @@ export function useJourneyActions(
   setVisitedProjects: (updater: (prev: Set<number>) => Set<number>) => void // Functie om bezochte projecten bij te werken
 ) {
   const navigate = useNavigate();
-  
+
   // State voor verschillende modals en geselecteerd project
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [showFeedbackModal, setShowFeedbackModal] = useState(false);
@@ -28,7 +28,7 @@ export function useJourneyActions(
         visitedProjectsArray.push(nearbyProject.projectId);
         localStorage.setItem('visitedProjects', JSON.stringify(visitedProjectsArray));
       }
-      
+
       // UI state bijwerken
       setSelectedProject(nearbyProject);
       setVisitedProjects(prev => new Set(prev).add(nearbyProject.projectId));
@@ -41,14 +41,14 @@ export function useJourneyActions(
     if (nearbyProject) {
       const sortedProjects = [...(routeDetails?.projects || [])].sort((a, b) => a.sequence - b.sequence);
       const isLastProject = nearbyProject.projectId === sortedProjects[sortedProjects.length - 1]?.projectId;
-      
+
       // Als dit het laatste project is, reis beëindigen
       if (isLastProject) {
         setNearbyProject(null);
         handleFinishJourney();
         return;
       }
-      
+
       // Anders project markeren als bezocht en doorgaan
       setVisitedProjects(prev => new Set(prev).add(nearbyProject.projectId));
       setNearbyProject(null);
@@ -58,18 +58,23 @@ export function useJourneyActions(
   // Functie voor het beëindigen van de reis
   const handleFinishJourney = async () => {
     const userId = localStorage.getItem('userId');
-    
+    const theme = localStorage.getItem('theme');
+
     // Als er geen userId is, localStorage leegmaken en naar home
     if (!userId || userId.trim() === '') {
       localStorage.clear();
-      console.log('Journey finished. Local Storage cleared completely (no userId found).');
+      if (theme) {
+        localStorage.setItem('theme', theme);
+      }
+      console.log('Journey finished. Local Storage cleared completely (no userId found), but theme retained.');
       navigate('/');
       return;
     }
 
-    // Als er wel een userId is, feedback modal tonen
+    // Als er wel een userId is، feedback modal tonen
     setShowFeedbackModal(true);
   };
+
 
   // Functie voor het verlaten van de reis (met bevestiging)
   const handleExitJourney = () => {

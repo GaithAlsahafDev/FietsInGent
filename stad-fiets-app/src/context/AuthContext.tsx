@@ -33,7 +33,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [showAuth, setShowAuth] = useState(false);
   const [popupManuallyClosed, setPopupManuallyClosed] = useState(false);
 
-  const backendUrl = "https://localhost:7133/api/users";
+  const backendUrl = `${import.meta.env.VITE_API_BASE_URL}/api/users`;
 
   const openAuthPopup = () => {
     setPopupManuallyClosed(false);

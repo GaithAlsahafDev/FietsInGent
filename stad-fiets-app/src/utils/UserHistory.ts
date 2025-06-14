@@ -40,7 +40,7 @@ export const fetchUserHistory = async (
     }
 
     const response = await fetch(
-      `https://localhost:7133/api/routes/user/${userId}/history`,
+      `${import.meta.env.VITE_API_BASE_URL}/api/routes/user/${userId}/history`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
