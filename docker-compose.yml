@@ -1,0 +1,25 @@
+services:
+  frontend:
+    build:
+      context: ./stad-fiets-app
+      dockerfile: Dockerfile
+    ports:
+      - "5173:80" 
+    networks:
+      - app-network
+
+  backend:
+    build:
+      context: ./stad-fiets-app/backend/FietsenDoorGentProject
+      dockerfile: Dockerfile
+    ports:
+     - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__LocalMySQL=server=cigrit.fortiddns.com;port=21003;database=azuredestroyers;user=azuredestroyers;password=azuredestroyers
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
