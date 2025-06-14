@@ -3153,23 +3153,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\talha\\.nuget\\packages\\": {},
+    "C:\\Users\\bzk09\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\CyclingThroughGhent.API.csproj",
+      "projectUniqueName": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\CyclingThroughGhent.API.csproj",
       "projectName": "CyclingThroughGhent.API",
-      "projectPath": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\CyclingThroughGhent.API.csproj",
-      "packagesPath": "C:\\Users\\talha\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\obj\\",
+      "projectPath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\CyclingThroughGhent.API.csproj",
+      "packagesPath": "C:\\Users\\bzk09\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\talha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\bzk09\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -3177,6 +3177,7 @@
         "net9.0"
       ],
       "sources": {
+        "C:\\Packages": {},
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
@@ -3184,14 +3185,14 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Contracts\\CyclingThroughGhent.Contracts.csproj": {
-              "projectPath": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Contracts\\CyclingThroughGhent.Contracts.csproj"
+            "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Contracts\\CyclingThroughGhent.Contracts.csproj": {
+              "projectPath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Contracts\\CyclingThroughGhent.Contracts.csproj"
             },
-            "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj": {
-              "projectPath": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj"
+            "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj": {
+              "projectPath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj"
             },
-            "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj": {
-              "projectPath": "C:\\Users\\talha\\Desktop\\pw2\\talha\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj"
+            "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj": {
+              "projectPath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj"
             }
           }
         }
@@ -3206,7 +3207,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "9.0.200"
+      "SdkAnalysisLevel": "9.0.300"
     },
     "frameworks": {
       "net9.0": {
@@ -3254,7 +3255,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.203/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

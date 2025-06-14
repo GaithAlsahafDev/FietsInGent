@@ -1,0 +1,56 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "stad-fiets-app", "stad-fiets-app", "{A106F879-AF64-D300-110D-050FAD2E5BB9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{66CC1AE9-AC53-5CD9-5D2C-B4AED3CA3A31}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FietsenDoorGentProject", "FietsenDoorGentProject", "{C1431520-70D8-9FEE-F6FC-B958AE3F030C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyclingThroughGhent.API", "stad-fiets-app\backend\FietsenDoorGentProject\CyclingThroughGhent.API\CyclingThroughGhent.API.csproj", "{313172D0-BE4D-BC64-9259-E92E44ED09DE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyclingThroughGhent.Contracts", "stad-fiets-app\backend\FietsenDoorGentProject\CyclingThroughGhent.Contracts\CyclingThroughGhent.Contracts.csproj", "{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyclingThroughGhent.Persistence", "stad-fiets-app\backend\FietsenDoorGentProject\CyclingThroughGhent.Persistence\CyclingThroughGhent.Persistence.csproj", "{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CyclingThroughGhent.Services", "stad-fiets-app\backend\FietsenDoorGentProject\CyclingThroughGhent.Services\CyclingThroughGhent.Services.csproj", "{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{313172D0-BE4D-BC64-9259-E92E44ED09DE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{313172D0-BE4D-BC64-9259-E92E44ED09DE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{313172D0-BE4D-BC64-9259-E92E44ED09DE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{313172D0-BE4D-BC64-9259-E92E44ED09DE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{66CC1AE9-AC53-5CD9-5D2C-B4AED3CA3A31} = {A106F879-AF64-D300-110D-050FAD2E5BB9}
+		{C1431520-70D8-9FEE-F6FC-B958AE3F030C} = {66CC1AE9-AC53-5CD9-5D2C-B4AED3CA3A31}
+		{313172D0-BE4D-BC64-9259-E92E44ED09DE} = {C1431520-70D8-9FEE-F6FC-B958AE3F030C}
+		{1D87A17D-F37E-B57E-C7DE-81AEADC00F8A} = {C1431520-70D8-9FEE-F6FC-B958AE3F030C}
+		{1DB7BCBB-B50D-2F54-5C54-EBA47FB85D8C} = {C1431520-70D8-9FEE-F6FC-B958AE3F030C}
+		{2C624ED9-91DA-3EC7-7FAE-5D038A0005BC} = {C1431520-70D8-9FEE-F6FC-B958AE3F030C}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7DEB1D9F-BAF9-4BE2-AA0A-120D816F0177}
+	EndGlobalSection
+EndGlobal
