@@ -181,9 +181,12 @@ namespace CyclingThroughGhent.Services
         public async Task<List<UserRouteHistoryResponseContract>> GetUserRouteHistory(int userId)
 {
     var cyclingTrips = await context.CyclingTrips
+        
         .Include(ct => ct.Route)
-            .ThenInclude(r => r.RouteProjects)
-                .ThenInclude(rp => rp.Project)
+        // BELANGRIJKE WIJZIGING: In plaats van alle projecten op de route,
+        // halen we nu de BEZOCHTE LOCATIES (VisitedLocations) en de bijbehorende projectinformatie voor deze trip op.
+        .Include(ct => ct.VisitedLocations)
+            .ThenInclude(vl => vl.Project)
         .Where(ct => ct.UserId == userId)
         .ToListAsync();
 
@@ -193,22 +196,25 @@ namespace CyclingThroughGhent.Services
         Name = ct.Route.Name,
         Distance = ct.Route.Distance,
         Description = ct.Route.Description,
-        Date = ct.Date,            
-        Time = ct.Time.ToTimeSpan(),            
+        Date = ct.Date,
+        Time = ct.Time.ToTimeSpan(),
         Details = new RouteDetails
         {
-            Locaties = ct.Route.RouteProjects.Select(rp => rp.Project.Name).ToList(),
+            Locaties = ct.VisitedLocations
+                         .Select(vl => vl.Project.Name)
+                         .ToList(),
+
             AantalPersonen = ct.NumberOfPeople,
             Duur = ct.Route.Duration,
             Toegankelijkheid = string.Join(
                 ", ",
-                ct.Route.RouteProjects.Select(rp => rp.Project.Accessibility)
+                ct.VisitedLocations
+                  .Select(vl => vl.Project.Accessibility)
+                  .Distinct()
             )
         }
     }).ToList();
 }
-
-
 
 
     }
