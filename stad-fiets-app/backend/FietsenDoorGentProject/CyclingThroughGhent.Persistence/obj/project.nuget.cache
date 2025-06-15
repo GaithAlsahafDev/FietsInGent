@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Bf6chNSw2zQ=",
+  "dgSpecHash": "iJCYoFcY62U=",
   "success": true,
-  "projectFilePath": "C:\\Users\\bzk09\\ver2\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj",
+  "projectFilePath": "C:\\Users\\bzk09\\ver3\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Persistence\\CyclingThroughGhent.Persistence.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\bzk09\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\bzk09\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
