@@ -4,6 +4,8 @@ import RouteCard, { RouteItem } from "../components/RouteCard";
 import RouteDetailPopup from "../components/RouteDetailPopup";
 import Loading from "../components/Loading";
 import { fetchUserHistory } from "../utils/UserHistory";
+import { useNavigate } from "react-router-dom";
+
 
 const History: React.FC = () => {
   const { isLoggedIn, logout, openAuthPopup } = useAuth();
@@ -11,6 +13,7 @@ const History: React.FC = () => {
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
   const [selectedRoute, setSelectedRoute] = useState<RouteItem | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const loadUserHistory = async () => {
@@ -65,7 +68,7 @@ const History: React.FC = () => {
           </button>
         ) : (
           <button
-            onClick={openAuthPopup}
+            onClick={()=>navigate("/user")}
             className="text-sm bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 transition"
           >
             Login / Registreer

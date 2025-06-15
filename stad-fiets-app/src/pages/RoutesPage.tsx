@@ -2,7 +2,9 @@ import { useState, useEffect } from "react";
 import LocatieInfo from "../components/LocatieInfo";
 import FilterBar from "../components/FilterBar";
 import RouteFunctie from "../components/RouteFunctie";
+// import { RandomLocatie } from "../components/RandomLocatie"; // Voor testdoeleinden
 
+// Bijgewerkte interface definities
 export interface RouteData {
   routeld: number;
   name: string;
@@ -21,6 +23,7 @@ export interface ProjectData {
   gpslongitude: number;
   entryFee: string | null;
   accessibility: string;
+  // ...andere velden die in de API aanwezig zijn
 }
 
 const RoutesPage: React.FC = () => {
@@ -29,29 +32,33 @@ const RoutesPage: React.FC = () => {
   const [routes, setRoutes] = useState<RouteData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  // Alle routes zijn standaard uitgeklapt
   const [expandedRouteIds, setExpandedRouteIds] = useState<number[]>([]);
 
+  // Functie om routegegevens op te halen
   const fetchRouteData = async () => {
     try {
       setLoading(true);
       setError(null);
-      console.log("Bezig met API-verzoek...");
-      
-      const response = await fetch('https://localhost:7133/api/routes');
-      console.log("API-responsstatus:", response.status);
-      
+      console.log("Bezig met API-verzoek..."); // Debug log
+
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/routes`);
+      console.log("API-responsstatus:", response.status); // Debug log
+
       if (!response.ok) {
         throw new Error(`HTTP-fout! Status: ${response.status}`);
       }
-      
+
       const data = await response.json();
-      console.log("API-gegevens ontvangen:", data);
-      
+      console.log("API-gegevens ontvangen:", data); // Debug log
+
+      // Controleer of data leeg is
       if (!data || data.length === 0) {
         console.warn("API retourneerde lege gegevens");
         setRoutes([]);
       } else {
         setRoutes(data);
+        // Stel alle route IDs in als uitgeklapt
         setExpandedRouteIds(data.map((route: RouteData) => route.routeld));
       }
     } catch (err) {
@@ -60,7 +67,7 @@ const RoutesPage: React.FC = () => {
       setRoutes([]);
     } finally {
       setLoading(false);
-      console.log("Laadstatus beëindigd");
+      console.log("Laadstatus beëindigd"); // Debug log
     }
   };
 
@@ -75,7 +82,9 @@ const RoutesPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center bg-slate-50">
+      <div className="min-h-screen flex flex-col justify-center items-center 
+        bg-gradient-to-b from-blue-50 to-white 
+        dark:from-gray-800 dark:to-gray-900">
         <div className="text-lg text-gray-600">Routes laden...</div>
       </div>
     );
@@ -83,9 +92,11 @@ const RoutesPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center bg-slate-50">
+      <div className="min-h-screen flex flex-col justify-center items-center 
+        bg-gradient-to-b from-blue-50 to-white 
+        dark:from-gray-800 dark:to-gray-900">
         <div className="text-lg text-red-500">{error}</div>
-        <button 
+        <button
           onClick={fetchRouteData}
           className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
         >
@@ -96,7 +107,9 @@ const RoutesPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-start bg-slate-50">
+    <div className="min-h-screen flex flex-col justify-start 
+      bg-gradient-to-b from-blue-50 to-white 
+      dark:from-gray-800 dark:to-gray-900">
       <FilterBar
         filters={filterOptions}
         selectedFilter={selectedFilters}
@@ -121,20 +134,20 @@ const RoutesPage: React.FC = () => {
                 filteredRoutes.map((route) => (
                   <div
                     key={route.routeld}
-                    className="bg-white rounded-lg shadow-sm p-4 transition-all duration-300 ring-2 ring-blue-500"
+                    className="bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 rounded-lg shadow-sm p-4 transition-all duration-300 ring-2 ring-blue-500"
                   >
                     <div className="flex justify-between items-center">
-                      <h3 className="text-lg font-bold text-[#0e141b]">
+                      <h3 className="text-lg font-bold text-[#0e141b] dark:text-white">
                         {route.name}
                       </h3>
-                      <span className="text-gray-500 text-sm">
+                      <span className="text-gray-500 dark:text-gray-300 text-sm">
                         {route.distance}km. {route.duration}
                       </span>
                     </div>
 
                     <div className="mt-3 space-y-3 text-sm">
                       <div>
-                        <div className="font-semibold text-gray-700 mb-1">
+                        <div className="font-semibold text-gray-700 dark:text-gray-200 mb-1">
                           Locatie
                         </div>
                         <div className="space-y-2">
@@ -153,10 +166,10 @@ const RoutesPage: React.FC = () => {
                       </div>
 
                       <div>
-                        <div className="font-semibold text-gray-700 mb-1">
+                        <div className="font-semibold text-gray-700 dark:text-gray-200 mb-1">
                           Beschrijving
                         </div>
-                        <p className="text-gray-600">{route.description}</p>
+                        <p className="text-gray-600 dark:text-gray-300">{route.description}</p>
                       </div>
                     </div>
                   </div>
