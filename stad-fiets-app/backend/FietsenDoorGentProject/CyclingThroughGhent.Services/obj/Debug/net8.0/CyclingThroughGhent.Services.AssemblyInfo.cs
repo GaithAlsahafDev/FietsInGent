@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CyclingThroughGhent.Services")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+931e143f4e8cdd5ae249e72140fe9d34e9a2780b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94183ee99688985933c3510bf56902010c077b36")]
 [assembly: System.Reflection.AssemblyProductAttribute("CyclingThroughGhent.Services")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CyclingThroughGhent.Services")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

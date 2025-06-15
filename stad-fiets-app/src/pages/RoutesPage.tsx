@@ -32,6 +32,8 @@ const RoutesPage: React.FC = () => {
   const [routes, setRoutes] = useState<RouteData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  // Alle routes zijn standaard uitgeklapt
+  const [expandedRouteIds, setExpandedRouteIds] = useState<number[]>([]);
 
   // Functie om routegegevens op te halen
   const fetchRouteData = async () => {
@@ -56,6 +58,8 @@ const RoutesPage: React.FC = () => {
         setRoutes([]);
       } else {
         setRoutes(data);
+        // Stel alle route IDs in als uitgeklapt
+        setExpandedRouteIds(data.map((route: RouteData) => route.routeld));
       }
     } catch (err) {
       console.error("Fout bij ophalen routegegevens:", err);
@@ -121,8 +125,6 @@ const RoutesPage: React.FC = () => {
       <RouteFunctie routes={routes} selectedFilters={selectedFilters}>
         {({
           filteredRoutes,
-          expandedRouteId,
-          handleRouteClick,
           handleLocationClick,
           currentLocation,
           showLocationInfo,
@@ -138,11 +140,7 @@ const RoutesPage: React.FC = () => {
                 filteredRoutes.map((route) => (
                   <div
                     key={route.routeld}
-                    onClick={() => handleRouteClick(route.routeld)}
-                    className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
-                      expandedRouteId === route.routeld ? "ring-2 ring-blue-500" : ""
-                    }`}
-                    aria-expanded={expandedRouteId === route.routeld}
+                    className="bg-white rounded-lg shadow-sm p-4 transition-all duration-300 ring-2 ring-blue-500"
                   >
                     <div className="flex justify-between items-center">
                       <h3 className="text-lg font-bold text-[#0e141b]">
@@ -153,35 +151,33 @@ const RoutesPage: React.FC = () => {
                       </span>
                     </div>
 
-                    {expandedRouteId === route.routeld && (
-                      <div className="mt-3 space-y-3 text-sm">
-                        <div>
-                          <div className="font-semibold text-gray-700 mb-1">
-                            Locatie
-                          </div>
-                          <div className="space-y-2">
-                            {route.projects.map((locatie) => (
-                              <button
-                                key={locatie.projectId}
-                                onClick={(e) => handleLocationClick(e, locatie)}
-                                className="text-blue-600 hover:text-blue-800 hover:underline text-left w-full flex items-start"
-                                aria-label={`Bekijk details van ${locatie.name}`}
-                              >
-                                <span className="mr-2">📍</span>
-                                <span>{locatie.name}</span>
-                              </button>
-                            ))}
-                          </div>
+                    <div className="mt-3 space-y-3 text-sm">
+                      <div>
+                        <div className="font-semibold text-gray-700 mb-1">
+                          Locatie
                         </div>
-
-                        <div>
-                          <div className="font-semibold text-gray-700 mb-1">
-                            Beschrijving
-                          </div>
-                          <p className="text-gray-600">{route.description}</p>
+                        <div className="space-y-2">
+                          {route.projects.map((locatie) => (
+                            <button
+                              key={locatie.projectId}
+                              onClick={(e) => handleLocationClick(e, locatie)}
+                              className="text-blue-600 hover:text-blue-800 hover:underline text-left w-full flex items-start"
+                              aria-label={`Bekijk details van ${locatie.name}`}
+                            >
+                              <span className="mr-2">📍</span>
+                              <span>{locatie.name}</span>
+                            </button>
+                          ))}
                         </div>
                       </div>
-                    )}
+
+                      <div>
+                        <div className="font-semibold text-gray-700 mb-1">
+                          Beschrijving
+                        </div>
+                        <p className="text-gray-600">{route.description}</p>
+                      </div>
+                    </div>
                   </div>
                 ))
               )}

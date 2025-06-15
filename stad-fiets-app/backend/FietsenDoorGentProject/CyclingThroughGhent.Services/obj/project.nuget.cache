@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "rQETqFEGeds=",
+  "dgSpecHash": "tJ+xtDLuznc=",
   "success": true,
-  "projectFilePath": "C:\\Users\\bzk09\\xxxxxx\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj",
+  "projectFilePath": "C:\\Users\\bzk09\\ver2\\Projectwerk2\\stad-fiets-app\\backend\\FietsenDoorGentProject\\CyclingThroughGhent.Services\\CyclingThroughGhent.Services.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\bzk09\\.nuget\\packages\\azure.core\\1.44.1\\azure.core.1.44.1.nupkg.sha512",
     "C:\\Users\\bzk09\\.nuget\\packages\\azure.storage.blobs\\12.24.0\\azure.storage.blobs.12.24.0.nupkg.sha512",
