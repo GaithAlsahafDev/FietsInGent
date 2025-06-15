@@ -2,9 +2,7 @@ import { useState, useEffect } from "react";
 import LocatieInfo from "../components/LocatieInfo";
 import FilterBar from "../components/FilterBar";
 import RouteFunctie from "../components/RouteFunctie";
-// import { RandomLocatie } from "../components/RandomLocatie"; // Voor testdoeleinden
 
-// Bijgewerkte interface definities
 export interface RouteData {
   routeld: number;
   name: string;
@@ -23,7 +21,6 @@ export interface ProjectData {
   gpslongitude: number;
   entryFee: string | null;
   accessibility: string;
-  // ...andere velden die in de API aanwezig zijn
 }
 
 const RoutesPage: React.FC = () => {
@@ -32,33 +29,29 @@ const RoutesPage: React.FC = () => {
   const [routes, setRoutes] = useState<RouteData[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
-  // Alle routes zijn standaard uitgeklapt
   const [expandedRouteIds, setExpandedRouteIds] = useState<number[]>([]);
 
-  // Functie om routegegevens op te halen
   const fetchRouteData = async () => {
     try {
       setLoading(true);
       setError(null);
-      console.log("Bezig met API-verzoek..."); // Debug log
+      console.log("Bezig met API-verzoek...");
       
       const response = await fetch('https://localhost:7133/api/routes');
-      console.log("API-responsstatus:", response.status); // Debug log
+      console.log("API-responsstatus:", response.status);
       
       if (!response.ok) {
         throw new Error(`HTTP-fout! Status: ${response.status}`);
       }
       
       const data = await response.json();
-      console.log("API-gegevens ontvangen:", data); // Debug log
+      console.log("API-gegevens ontvangen:", data);
       
-      // Controleer of data leeg is
       if (!data || data.length === 0) {
         console.warn("API retourneerde lege gegevens");
         setRoutes([]);
       } else {
         setRoutes(data);
-        // Stel alle route IDs in als uitgeklapt
         setExpandedRouteIds(data.map((route: RouteData) => route.routeld));
       }
     } catch (err) {
@@ -67,7 +60,7 @@ const RoutesPage: React.FC = () => {
       setRoutes([]);
     } finally {
       setLoading(false);
-      console.log("Laadstatus beëindigd"); // Debug log
+      console.log("Laadstatus beëindigd");
     }
   };
 
@@ -75,21 +68,9 @@ const RoutesPage: React.FC = () => {
     fetchRouteData();
   }, []);
 
-  // Filter klik afhandeling
+  // Modified filter click handler - now only allows one selection at a time
   const handleFilterClick = (filter: string) => {
-    if (filter === "all") {
-      setSelectedFilters(["all"]);
-    } else {
-      setSelectedFilters((prev) => {
-        const newFilters = prev.includes("all")
-          ? []
-          : prev.filter((f) => f !== "all");
-
-        return prev.includes(filter)
-          ? newFilters.filter((f) => f !== filter)
-          : [...newFilters, filter];
-      });
-    }
+    setSelectedFilters([filter]); // Only the clicked filter will be selected
   };
 
   if (loading) {
