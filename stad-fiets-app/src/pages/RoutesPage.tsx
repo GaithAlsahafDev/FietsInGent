@@ -39,17 +39,17 @@ const RoutesPage: React.FC = () => {
       setLoading(true);
       setError(null);
       console.log("Bezig met API-verzoek..."); // Debug log
-
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/api/routes`);
+      
+      const response = await fetch('https://localhost:7133/api/routes');
       console.log("API-responsstatus:", response.status); // Debug log
-
+      
       if (!response.ok) {
         throw new Error(`HTTP-fout! Status: ${response.status}`);
       }
-
+      
       const data = await response.json();
       console.log("API-gegevens ontvangen:", data); // Debug log
-
+      
       // Controleer of data leeg is
       if (!data || data.length === 0) {
         console.warn("API retourneerde lege gegevens");
@@ -73,28 +73,34 @@ const RoutesPage: React.FC = () => {
 
   // Filter klik afhandeling
   const handleFilterClick = (filter: string) => {
-    setSelectedFilters([filter]);
+    if (filter === "all") {
+      setSelectedFilters(["all"]);
+    } else {
+      setSelectedFilters((prev) => {
+        const newFilters = prev.includes("all")
+          ? []
+          : prev.filter((f) => f !== "all");
+
+        return prev.includes(filter)
+          ? newFilters.filter((f) => f !== filter)
+          : [...newFilters, filter];
+      });
+    }
   };
 
   if (loading) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center 
-                      bg-gradient-to-b from-blue-50 to-white 
-                      dark:from-gray-800 dark:to-gray-900 
-                      text-gray-900 dark:text-gray-100">
-        <div className="text-lg text-gray-600 dark:text-gray-300">Routes laden...</div>
+      <div className="min-h-screen flex flex-col justify-center items-center bg-slate-50">
+        <div className="text-lg text-gray-600">Routes laden...</div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="min-h-screen flex flex-col justify-center items-center 
-                      bg-gradient-to-b from-blue-50 to-white 
-                      dark:from-gray-800 dark:to-gray-900 
-                      text-gray-900 dark:text-gray-100">
+      <div className="min-h-screen flex flex-col justify-center items-center bg-slate-50">
         <div className="text-lg text-red-500">{error}</div>
-        <button
+        <button 
           onClick={fetchRouteData}
           className="mt-4 px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600"
         >
@@ -105,10 +111,7 @@ const RoutesPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex flex-col justify-start 
-                    bg-gradient-to-b from-blue-50 to-white 
-                    dark:from-gray-800 dark:to-gray-900 
-                    text-gray-900 dark:text-gray-100">
+    <div className="min-h-screen flex flex-col justify-start bg-slate-50">
       <FilterBar
         filters={filterOptions}
         selectedFilter={selectedFilters}
@@ -128,7 +131,7 @@ const RoutesPage: React.FC = () => {
           <>
             <div className="flex flex-col gap-4 px-4 pb-4">
               {filteredRoutes.length === 0 ? (
-                <div className="text-center py-4 text-gray-500 dark:text-gray-400">
+                <div className="text-center py-4 text-gray-500">
                   Geen routes gevonden
                 </div>
               ) : (
@@ -136,15 +139,16 @@ const RoutesPage: React.FC = () => {
                   <div
                     key={route.routeld}
                     onClick={() => handleRouteClick(route.routeld)}
-                    className={`bg-white dark:bg-gray-700 rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${expandedRouteId === route.routeld ? "ring-2 ring-blue-500" : ""
-                      }`}
+                    className={`bg-white rounded-lg shadow-sm p-4 cursor-pointer transition-all duration-300 ${
+                      expandedRouteId === route.routeld ? "ring-2 ring-blue-500" : ""
+                    }`}
                     aria-expanded={expandedRouteId === route.routeld}
                   >
                     <div className="flex justify-between items-center">
-                      <h3 className="text-lg font-bold text-[#0e141b] dark:text-white">
+                      <h3 className="text-lg font-bold text-[#0e141b]">
                         {route.name}
                       </h3>
-                      <span className="text-gray-500 dark:text-gray-300 text-sm">
+                      <span className="text-gray-500 text-sm">
                         {route.distance}km. {route.duration}
                       </span>
                     </div>
@@ -152,7 +156,7 @@ const RoutesPage: React.FC = () => {
                     {expandedRouteId === route.routeld && (
                       <div className="mt-3 space-y-3 text-sm">
                         <div>
-                          <div className="font-semibold text-gray-700 dark:text-gray-200 mb-1">
+                          <div className="font-semibold text-gray-700 mb-1">
                             Locatie
                           </div>
                           <div className="space-y-2">
@@ -171,10 +175,10 @@ const RoutesPage: React.FC = () => {
                         </div>
 
                         <div>
-                          <div className="font-semibold text-gray-700 dark:text-gray-200 mb-1">
+                          <div className="font-semibold text-gray-700 mb-1">
                             Beschrijving
                           </div>
-                          <p className="text-gray-600 dark:text-gray-300">{route.description}</p>
+                          <p className="text-gray-600">{route.description}</p>
                         </div>
                       </div>
                     )}
@@ -185,16 +189,8 @@ const RoutesPage: React.FC = () => {
 
             {showLocationInfo && currentLocation && (
               <LocatieInfo
-                locatie={{
-                  projectId: currentLocation.projectId,
-                  naam: currentLocation.name,
-                  beschrijving: currentLocation.description,
-                  gpsBreedtegraad: currentLocation.gpslatitude,
-                  gpsLengtegraad: currentLocation.gpslongitude,
-                  toegangsprijs: currentLocation.entryFee,
-                  toegankelijkheid: currentLocation.accessibility,
-                }}
-                onSluiten={() => setShowLocationInfo(false)}
+                locatie={currentLocation}
+                onClose={() => setShowLocationInfo(false)}
               />
             )}
           </>
